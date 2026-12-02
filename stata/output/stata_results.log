@@ -1,0 +1,2887 @@
+------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  <project folder>/stata/output/stata_results.log
+  log type:  text
+ opened on:  30 Nov 2026, 10:58:03
+
+. 
+. * ardl (Kripfganz & Schneider) is a user-written package from SSC
+. capture which ardl
+
+. if _rc ssc install ardl, replace
+
+. 
+. do "$ROOT/stata/01_import_describe.do"
+
+. *==============================================================================
+. * 01 - Import the cleaned monthly panel, declare it as time series,
+. *      descriptive statistics and correlations
+. *==============================================================================
+. import delimited using "$ROOT/data/panel_monthly.csv", clear varnames(1) case(preserve) bindquote(strict)
+(encoding automatically selected: ISO-8859-1)
+(20 vars, 214 obs)
+
+. 
+. gen mdate = mofd(date(date, "YMD"))
+
+. format mdate %tm
+
+. drop date
+
+. order mdate
+
+. tsset mdate
+
+Time variable: mdate, 2009m1 to 2026m10
+        Delta: 1 month
+
+. keep if inrange(mdate, tm(2009m1), tm(2026m8))
+(2 observations deleted)
+
+. 
+. label var inf_zaf   "Inflation, South Africa (% y/y)"
+
+. label var inf_nam   "Inflation, Namibia (% y/y)"
+
+. label var inf_mwi   "Inflation, Malawi (% y/y)"
+
+. label var oil_g     "Brent oil price growth (100*dlog12)"
+
+. label var food_g    "IMF food price growth (100*dlog12)"
+
+. label var dep_zar   "Rand depreciation vs US$ (100*dlog12)"
+
+. label var dep_nad   "N$ depreciation vs US$ (100*dlog12)"
+
+. label var dep_mwk   "Kwacha depreciation vs US$ (100*dlog12)"
+
+. label var fed_funds "US federal funds rate (%)"
+
+. label var sarb_repo "SARB repo rate (%)"
+
+. 
+. save "$ROOT/stata/output/panel.dta", replace
+file <project folder>/stata/output/panel.dta saved
+
+. 
+. *--- Descriptive statistics, estimation window Jan 2010 - Aug 2026
+. local vars inf_zaf inf_nam inf_mwi oil_g food_g dep_zar dep_mwk fed_funds sarb_repo
+
+. di as txt _n "{hline 78}" _n "DESCRIPTIVE STATISTICS, 2010m1-2026m8" _n "{hline 78}"
+
+------------------------------------------------------------------------------
+DESCRIPTIVE STATISTICS, 2010m1-2026m8
+------------------------------------------------------------------------------
+
+. tabstat `vars' if mdate >= tm(2010m1), ///
+>     statistics(n mean sd min p50 max skewness kurtosis) columns(statistics) format(%9.2f) save
+
+    Variable |         N      Mean        SD       Min       p50       Max  Skewness  Kurtosis
+-------------+--------------------------------------------------------------------------------
+     inf_zaf |    200.00      4.96      1.22      1.93      5.01      7.81     -0.04      2.42
+     inf_nam |    200.00      4.79      1.54      1.68      4.71      8.24      0.11      2.02
+     inf_mwi |    200.00     18.50      8.95      6.28     19.99     35.00      0.14      1.63
+       oil_g |    200.00      1.55     33.27    -97.92      0.53     89.22     -0.20      3.06
+      food_g |    200.00      2.07     11.35    -25.86     -0.40     34.50      0.60      3.41
+     dep_zar |    200.00      4.13     12.45    -29.57      5.58     34.58     -0.30      2.62
+     dep_mwk |    200.00     15.05     19.42     -3.54      6.98     87.63      1.58      4.87
+   fed_funds |    200.00      1.50      1.83      0.05      0.37      5.33      0.99      2.44
+   sarb_repo |    200.00      6.09      1.28      3.50      6.44      8.25     -0.39      2.59
+----------------------------------------------------------------------------------------------
+
+. matrix D = r(StatTotal)'
+
+. 
+. putexcel set "$ROOT/stata/output/stata_results.xlsx", sheet("Descriptives") replace
+Note: File will be replaced when the first putexcel command is issued.
+
+. putexcel A1 = matrix(D), names nformat("0.00")
+file <project folder>/stata/output/stata_results.xlsx saved
+
+. 
+. *--- Sub-period means
+. di as txt _n "Sub-period means"
+
+Sub-period means
+
+. gen period = cond(mdate <= tm(2019m12), 1, cond(mdate <= tm(2021m12), 2, 3)) if mdate >= tm(2010m1)
+(12 missing values generated)
+
+. label define period 1 "2010-2019" 2 "2020-2021" 3 "2022-2026"
+
+. label values period period
+
+. tabstat `vars', by(period) statistics(mean) format(%9.2f) nototal
+
+Summary statistics: Mean
+Group variable: period 
+
+   period |   inf_zaf   inf_nam   inf_mwi     oil_g    food_g   dep_zar   dep_mwk  fed_fu~s  sarb_r~o
+----------+------------------------------------------------------------------------------------------
+2010-2019 |      5.17      5.19     16.49      0.62      0.69      5.45     16.51      0.61      6.07
+2020-2021 |      3.92      2.92      8.97      4.70     12.77      1.16      4.11      0.23      3.94
+2022-2026 |      4.95      4.73     26.91      2.19      0.44      2.56     16.62      3.96      7.06
+-----------------------------------------------------------------------------------------------------
+
+. 
+. *--- Correlations
+. di as txt _n "{hline 78}" _n "PAIRWISE CORRELATIONS (* = significant at 5%)" _n "{hline 78}"
+
+------------------------------------------------------------------------------
+PAIRWISE CORRELATIONS (* = significant at 5%)
+------------------------------------------------------------------------------
+
+. pwcorr inf_zaf inf_nam inf_mwi oil_g food_g dep_zar dep_mwk fed_funds if mdate >= tm(2010m1), star(0.05)
+
+             |  inf_zaf  inf_nam  inf_mwi    oil_g   food_g  dep_zar  dep_mwk
+-------------+---------------------------------------------------------------
+     inf_zaf |   1.0000 
+     inf_nam |   0.8339*  1.0000 
+     inf_mwi |   0.2646*  0.2501*  1.0000 
+       oil_g |   0.2217*  0.2667* -0.3133*  1.0000 
+      food_g |   0.0043   0.0150  -0.4338*  0.7595*  1.0000 
+     dep_zar |   0.3079*  0.1268   0.3180* -0.6210* -0.5735*  1.0000 
+     dep_mwk |   0.3979*  0.4113*  0.6292* -0.1924* -0.1868*  0.3883*  1.0000 
+   fed_funds |  -0.1398* -0.0826   0.5356* -0.0919  -0.2963* -0.0937   0.0260 
+
+             | fed_fu~s
+-------------+---------
+   fed_funds |   1.0000 
+
+. drop period
+
+. 
+end of do-file
+
+. do "$ROOT/stata/02_unit_roots.do"
+
+. *==============================================================================
+. * 02 - Stationarity tests: ADF (lag length by AIC, max 12) and Phillips-Perron
+. *      on levels and first differences, with a constant
+. *==============================================================================
+. use "$ROOT/stata/output/panel.dta", clear
+
+. keep if mdate >= tm(2010m1)
+(12 observations deleted)
+
+. 
+. tempname h
+
+. postfile `h' str12 variable str5 form double(adf_t adf_p pp_t pp_p) int adf_lags ///
+>     using "$ROOT/stata/output/unit_roots.dta", replace
+
+. 
+. di as txt _n "{hline 78}" _n "UNIT-ROOT TESTS" _n "{hline 78}"
+
+------------------------------------------------------------------------------
+UNIT-ROOT TESTS
+------------------------------------------------------------------------------
+
+. foreach v in inf_zaf inf_nam inf_mwi oil_g food_g dep_zar dep_mwk fed_funds sarb_repo {
+  2.     foreach form in level diff {
+  3.         capture drop _x
+  4.         if "`form'" == "level" gen double _x = `v'
+  5.         else gen double _x = D.`v'
+  6. 
+.         * choose ADF lags by AIC on a common sample
+.         local bestaic = .
+  7.         local bestp = 0
+  8.         forvalues p = 0/12 {
+  9.             local dl = cond(`p' > 0, "L(1/`p')D._x", "")
+ 10.             quietly regress D._x L._x `dl' if mdate >= tm(2011m4)
+ 11.             local aic = -2*e(ll) + 2*e(rank)
+ 12.             if `aic' < `bestaic' {
+ 13.                 local bestaic = `aic'
+ 14.                 local bestp = `p'
+ 15.             }
+ 16.         }
+ 17.         quietly dfuller _x, lags(`bestp')
+ 18.         local adf_t = r(Zt)
+ 19.         local adf_p = r(p)
+ 20.         quietly pperron _x
+ 21.         local pp_t = r(Zt)
+ 22.         local pp_p = r(p)
+ 23.         if missing(`pp_p') local pp_p = r(pval)
+ 24.         post `h' ("`v'") ("`form'") (`adf_t') (`adf_p') (`pp_t') (`pp_p') (`bestp')
+ 25.         di as txt %-10s "`v'" %-6s "`form'" "  ADF t = " %7.3f `adf_t' " (p = " %5.3f `adf_p' ", lags " `bestp' ")"
+>  ///
+>             "   PP Zt = " %7.3f `pp_t' " (p = " %5.3f `pp_p' ")"
+ 26.     }
+ 27. }
+inf_zaf   level   ADF t =  -2.241 (p = 0.192, lags 12)   PP Zt =  -2.844 (p = 0.052)
+(1 missing value generated)
+inf_zaf   diff    ADF t =  -4.549 (p = 0.000, lags 12)   PP Zt = -10.945 (p = 0.000)
+inf_nam   level   ADF t =  -2.472 (p = 0.122, lags 12)   PP Zt =  -3.067 (p = 0.029)
+(1 missing value generated)
+inf_nam   diff    ADF t =  -5.286 (p = 0.000, lags 11)   PP Zt = -12.402 (p = 0.000)
+inf_mwi   level   ADF t =  -2.099 (p = 0.245, lags 2)   PP Zt =  -1.865 (p = 0.349)
+(1 missing value generated)
+inf_mwi   diff    ADF t =  -7.067 (p = 0.000, lags 1)   PP Zt =  -9.795 (p = 0.000)
+oil_g     level   ADF t =  -2.562 (p = 0.101, lags 12)   PP Zt =  -3.271 (p = 0.016)
+(1 missing value generated)
+oil_g     diff    ADF t =  -4.438 (p = 0.000, lags 12)   PP Zt =  -9.606 (p = 0.000)
+food_g    level   ADF t =  -2.588 (p = 0.095, lags 12)   PP Zt =  -2.760 (p = 0.064)
+(1 missing value generated)
+food_g    diff    ADF t =  -5.179 (p = 0.000, lags 12)   PP Zt = -10.658 (p = 0.000)
+dep_zar   level   ADF t =  -2.667 (p = 0.080, lags 12)   PP Zt =  -3.477 (p = 0.009)
+(1 missing value generated)
+dep_zar   diff    ADF t =  -6.009 (p = 0.000, lags 11)   PP Zt = -10.818 (p = 0.000)
+dep_mwk   level   ADF t =  -2.050 (p = 0.265, lags 12)   PP Zt =  -2.966 (p = 0.038)
+(1 missing value generated)
+dep_mwk   diff    ADF t =  -5.070 (p = 0.000, lags 12)   PP Zt =  -9.437 (p = 0.000)
+fed_funds level   ADF t =  -1.944 (p = 0.312, lags 5)   PP Zt =  -0.809 (p = 0.817)
+(1 missing value generated)
+fed_funds diff    ADF t =  -3.092 (p = 0.027, lags 4)   PP Zt =  -6.101 (p = 0.000)
+sarb_repo level   ADF t =  -2.712 (p = 0.072, lags 6)   PP Zt =  -1.525 (p = 0.521)
+(1 missing value generated)
+sarb_repo diff    ADF t =  -4.088 (p = 0.001, lags 3)   PP Zt =  -8.388 (p = 0.000)
+
+. postclose `h'
+
+. drop _x
+
+. 
+. use "$ROOT/stata/output/unit_roots.dta", clear
+
+. export delimited using "$ROOT/stata/output/stata_unit_roots.csv", replace
+file <project folder>/stata/output/stata_unit_roots.csv saved
+
+. export excel using "$ROOT/stata/output/stata_results.xlsx", sheet("Unit roots", replace) firstrow(variables)
+file <project folder>/stata/output/stata_results.xlsx saved
+
+. 
+end of do-file
+
+. do "$ROOT/stata/03_ardl_models.do"
+
+. *==============================================================================
+. * 03 - ARDL models, bounds tests, diagnostics and robustness checks
+. *      Uses the user-written -ardl- command (Kripfganz & Schneider, SSC).
+. *
+. * For each country: inflation on oil price growth, food price growth,
+. * depreciation against the US$ and the US federal funds rate.
+. * Lags up to 6 chosen by AIC; Case III (unrestricted constant, no trend).
+. *==============================================================================
+. use "$ROOT/stata/output/panel.dta", clear
+
+. keep if inrange(mdate, tm(2010m1), tm(2026m8))
+(12 observations deleted)
+
+. gen byte d2013m1  = mdate == tm(2013m1)
+
+. gen byte d2014m1  = mdate == tm(2014m1)
+
+. gen byte d2023m11 = mdate == tm(2023m11)
+
+. 
+. capture postclose hmod
+
+. capture postclose hlr
+
+. postfile hmod str14 country str45 spec str24 order int nobs ///
+>     double(bounds_F bounds_t F_pss t_pss pF_I0 pF_I1 pt_I0 pt_I1 ect adj_r2 bg_p bp_p jb_p reset_p) ///
+>     using "$ROOT/stata/output/ardl_models.dta", replace
+
+. postfile hlr str14 country str45 spec str12 variable ///
+>     double(coef se_ols p_ols se_hac p_hac) ///
+>     using "$ROOT/stata/output/ardl_longrun.dta", replace
+
+. 
+. capture program drop runspec
+
+. program define runspec
+  1.     syntax , COUNTRY(string) SPEC(string) Y(varname) X(varlist) ///
+>         [IFCOND(string) CRIT(string) MAXLAGS(string) EXOG(varlist)]
+  2.     if "`crit'"    == "" local crit aic
+  3.     if "`maxlags'" == "" local maxlags 6
+  4.     if "`ifcond'"  == "" local ifcond 1
+  5.     local exopt
+  6.     if "`exog'" != "" local exopt exog(`exog')
+  7. 
+.     di as txt _n "{hline 100}" _n as res "`country'  |  `spec'" _n as txt "{hline 100}"
+  8. 
+.     *--- 1. Lag selection and levels-form ARDL
+.     ardl `y' `x' if `ifcond', maxlags(`maxlags') `crit' `exopt'
+  9.     tempvar s e
+ 10.     gen byte `s' = e(sample)
+ 11.     matrix L = e(lags)
+ 12.     local nobs = e(N)
+ 13.     local r2a  = e(r2_a)
+ 14.     local K = colsof(L)
+ 15.     local lagslist
+ 16.     local order "ARDL("
+ 17.     forvalues j = 1/`K' {
+ 18.         local l = L[1,`j']
+ 19.         local lagslist `lagslist' `l'
+ 20.         local sep = cond(`j' < `K', ",", ")")
+ 21.         local order "`order'`l'`sep'"
+ 22.     }
+ 23. 
+.     *--- 2. Residual diagnostics (levels form)
+.     local bg_p = .
+ 24.     capture noisily estat bgodfrey, lags(12)
+ 25.     if !_rc {
+ 26.         matrix P = r(p)
+ 27.         local bg_p = P[1,1]
+ 28.     }
+ 29.     local bp_p = .
+ 30.     capture noisily estat hettest, rhs
+ 31.     if !_rc local bp_p = r(p)
+ 32.     local reset_p = .
+ 33.     capture noisily estat ovtest
+ 34.     if !_rc local reset_p = r(p)
+ 35.     local jb_p = .
+ 36.     capture predict double `e' if `s', residuals
+ 37.     if !_rc {
+ 38.         quietly summarize `e', detail
+ 39.         local jb   = r(N)/6*(r(skewness)^2 + (r(kurtosis) - 3)^2/4)
+ 40.         local jb_p = chi2tail(2, `jb')
+ 41.         di as txt "Jarque-Bera = " %8.3f `jb' "  (p = " %6.4f `jb_p' ")"
+ 42.     }
+ 43.     capture noisily estat sbcusum
+ 44. 
+.     *--- 3. Error-correction form, long-run coefficients and bounds test
+.     * same estimation sample as the lag search (common sample)
+.     ardl `y' `x' if `s', lags(`lagslist') ec `exopt'
+ 45.     local ect = .
+ 46.     capture local ect = _b[ADJ:L.`y']
+ 47.     foreach v of local x {
+ 48.         local lrb_`v'  = .
+ 49.         local lrse_`v' = .
+ 50.         capture local lrb_`v'  = _b[LR:`v']
+ 51.         capture local lrse_`v' = _se[LR:`v']
+ 52.     }
+ 53.     local F_pss = .
+ 54.     local t_pss = .
+ 55.     local pF0 = .
+ 56.     local pF1 = .
+ 57.     local pt0 = .
+ 58.     local pt1 = .
+ 59.     capture noisily estat ectest
+ 60.     if !_rc {
+ 61.         local F_pss = r(F_pss)
+ 62.         local t_pss = r(t_pss)
+ 63.         capture matrix C = r(cvmat)
+ 64.         if !_rc {
+ 65.             if colsof(C) >= 8 {
+ 66.                 local pF0 = C[1,7]
+ 67.                 local pF1 = C[1,8]
+ 68.                 local pt0 = C[2,7]
+ 69.                 local pt1 = C[2,8]
+ 70.             }
+ 71.         }
+ 72.     }
+ 73. 
+.     *--- 4. Bounds F and t from the unrestricted ECM, written out explicitly
+.     local p = L[1,1]
+ 74.     local levels L.`y'
+ 75.     foreach v of local x {
+ 76.         local levels `levels' L.`v'
+ 77.     }
+ 78.     local terms `levels'
+ 79.     if `p' > 1 local terms `terms' L(1/`=`p'-1')D.`y'
+ 80.     local j = 2
+ 81.     foreach v of local x {
+ 82.         local q  = L[1,`j']
+ 83.         local qq = max(`q', 1) - 1
+ 84.         local terms `terms' L(0/`qq')D.`v'
+ 85.         local ++j
+ 86.     }
+ 87.     quietly regress D.`y' `terms' `exog' if `s'
+ 88.     quietly test `levels'
+ 89.     local F = r(F)
+ 90.     local t = _b[L.`y'] / _se[L.`y']
+ 91.     di as txt "Bounds test (unrestricted ECM, x(t-1) form):  F = " %7.3f `F' "   t = " %7.3f `t'
+ 92. 
+.     *--- 5. Long-run effects with Newey-West (HAC, 4 lags) standard errors
+.     local rhs L(1/`p').`y'
+ 93.     local j = 2
+ 94.     foreach v of local x {
+ 95.         local q = L[1,`j']
+ 96.         local rhs `rhs' L(0/`q').`v'
+ 97.         local ++j
+ 98.     }
+ 99.     quietly newey `y' `rhs' `exog' if `s', lag(4)
+100.     local den "1"
+101.     forvalues i = 1/`p' {
+102.         local nm = cond(`i' == 1, "L.`y'", "L`i'.`y'")
+103.         local den "`den' - _b[`nm']"
+104.     }
+105.     local j = 2
+106.     foreach v of local x {
+107.         local q = L[1,`j']
+108.         local num "0"
+109.         forvalues l = 0/`q' {
+110.             local nm = cond(`l' == 0, "`v'", cond(`l' == 1, "L.`v'", "L`l'.`v'"))
+111.             local num "`num' + _b[`nm']"
+112.         }
+113.         quietly nlcom (`num') / (`den')
+114.         matrix B = r(b)
+115.         matrix V = r(V)
+116.         local bh  = B[1,1]
+117.         local seh = sqrt(V[1,1])
+118.         local b   = `lrb_`v''
+119.         local se  = `lrse_`v''
+120.         di as txt %-12s "`v'" "  long-run = " %8.4f `b' "   OLS se = " %7.4f `se' ///
+>             "   HAC: " %8.4f `bh' " (se " %7.4f `seh' ")"
+121.         post hlr ("`country'") ("`spec'") ("`v'") (`b') (`se') (2*normal(-abs(`b'/`se'))) ///
+>             (`seh') (2*normal(-abs(`bh'/`seh')))
+122.         local ++j
+123.     }
+124.     post hmod ("`country'") ("`spec'") ("`order'") (`nobs') (`F') (`t') ///
+>         (`F_pss') (`t_pss') (`pF0') (`pF1') (`pt0') (`pt1') (`ect') (`r2a') ///
+>         (`bg_p') (`bp_p') (`jb_p') (`reset_p')
+125. end
+
+. 
+. *--- Run every specification
+. foreach c in zaf nam mwi {
+  2.     local name = cond("`c'" == "zaf", "South Africa", cond("`c'" == "nam", "Namibia", "Malawi"))
+  3.     local fx   = cond("`c'" == "zaf", "dep_zar", cond("`c'" == "nam", "dep_nad", "dep_mwk"))
+  4.     local X oil_g food_g `fx' fed_funds
+  5. 
+.     runspec, country(`name') spec(Baseline) y(inf_`c') x(`X')
+  6.     if inlist("`c'", "zaf", "nam") {
+  7.         runspec, country(`name') spec(Plus policy rate (SARB repo)) y(inf_`c') x(`X' sarb_repo) maxlags(6 4 4 4 4 4
+> )
+  8.     }
+  9.     runspec, country(`name') spec(BIC lag selection) y(inf_`c') x(`X') crit(bic)
+ 10.     runspec, country(`name') spec(Longer inflation lags (up to 13)) y(inf_`c') x(`X') maxlags(13 4 4 4 4)
+ 11.     runspec, country(`name') spec(Pre-COVID sample (2010-2019)) y(inf_`c') x(`X') ifcond(mdate <= tm(2019m12))
+ 12.     if "`c'" == "mwi" {
+ 13.         runspec, country(`name') spec(Impulse dummies (2013m1 2014m1 2023m11)) y(inf_`c') x(`X') exog(d2013m1 d2014
+> m1 d2023m11)
+ 14.     }
+ 15. }
+
+----------------------------------------------------------------------------------------------------
+South Africa  |  Baseline
+----------------------------------------------------------------------------------------------------
+
+ARDL(5,6,0,6,1) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(22, 171)    = 169.16
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9561
+                                                        Adj R-squared = 0.9504
+Log likelihood = -12.025317                             Root MSE      = 0.2742
+
+------------------------------------------------------------------------------
+     inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_zaf |
+         L1. |    .891221   .0753055    11.83   0.000     .7425728    1.039869
+         L2. |  -.0454085   .1005301    -0.45   0.652    -.2438482    .1530313
+         L3. |    .102293   .1002669     1.02   0.309    -.0956273    .3002133
+         L4. |  -.2284143   .0991877    -2.30   0.022    -.4242043   -.0326243
+         L5. |   .1801726    .070646     2.55   0.012     .0407221     .319623
+             |
+       oil_g |
+         --. |  -.0016693   .0021264    -0.79   0.434    -.0058667    .0025281
+         L1. |    .024723   .0030049     8.23   0.000     .0187915    .0306544
+         L2. |  -.0111707   .0035426    -3.15   0.002    -.0181637   -.0041778
+         L3. |  -.0080835   .0037015    -2.18   0.030    -.0153901    -.000777
+         L4. |  -.0035363   .0037752    -0.94   0.350    -.0109883    .0039156
+         L5. |   .0131863   .0038435     3.43   0.001     .0055995     .020773
+         L6. |  -.0095599   .0028086    -3.40   0.001    -.0151038   -.0040159
+             |
+      food_g |   .0003558   .0033033     0.11   0.914    -.0061647    .0068763
+             |
+     dep_zar |
+         --. |   .0148605   .0056963     2.61   0.010     .0036164    .0261046
+         L1. |   .0160184   .0081747     1.96   0.052     -.000118    .0321548
+         L2. |  -.0105145   .0083249    -1.26   0.208    -.0269473    .0059182
+         L3. |  -.0151597   .0082723    -1.83   0.069    -.0314886    .0011693
+         L4. |  -.0021188   .0080974    -0.26   0.794    -.0181025    .0138649
+         L5. |   .0212219   .0077759     2.73   0.007     .0058728    .0365709
+         L6. |  -.0112208   .0055199    -2.03   0.044    -.0221166    -.000325
+             |
+   fed_funds |
+         --. |   .4162624   .1673902     2.49   0.014     .0858451    .7466797
+         L1. |  -.4317878   .1691127    -2.55   0.012    -.7656051   -.0979704
+             |
+       _cons |   .4505064   .1467089     3.07   0.002     .1609127       .7401
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         39.867              12                   0.0001
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(22) =  22.81
+Prob > chi2 = 0.4122
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_zaf
+
+H0: Model has no omitted variables
+
+F(3, 168) =   0.06
+ Prob > F = 0.9812
+Jarque-Bera =    1.034  (p = 0.5962)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.4298       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(5,6,0,6,1) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.6304
+                                                        Adj R-squared = 0.5828
+Log likelihood = -12.025317                             Root MSE      = 0.2742
+
+------------------------------------------------------------------------------
+   D.inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_zaf |
+         L1. |  -.1001362   .0301876    -3.32   0.001    -.1597244   -.0405479
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0388414   .0127949     3.04   0.003     .0135852    .0640976
+      food_g |   .0035531    .033334     0.11   0.915     -.062246    .0693522
+     dep_zar |   .1306912   .0334908     3.90   0.000     .0645825    .1967999
+   fed_funds |  -.1550428   .1278562    -1.21   0.227    -.4074224    .0973368
+-------------+----------------------------------------------------------------
+SR           |
+     inf_zaf |
+         LD. |  -.0086428   .0722194    -0.12   0.905    -.1511992    .1339136
+        L2D. |  -.0540513   .0722506    -0.75   0.455    -.1966692    .0885666
+        L3D. |   .0482417    .071408     0.68   0.500    -.0927129    .1891963
+        L4D. |  -.1801726    .070646    -2.55   0.012     -.319623   -.0407221
+             |
+       oil_g |
+         D1. |  -.0055588   .0022681    -2.45   0.015    -.0100359   -.0010816
+         LD. |   .0191642   .0023046     8.32   0.000     .0146151    .0237133
+        L2D. |   .0079935    .002616     3.06   0.003     .0028295    .0131574
+        L3D. |  -.0000901   .0026799    -0.03   0.973      -.00538    .0051998
+        L4D. |  -.0036264   .0026646    -1.36   0.175    -.0088861    .0016333
+        L5D. |   .0095599   .0028086     3.40   0.001     .0040159    .0151038
+             |
+     dep_zar |
+         D1. |   .0017735   .0060864     0.29   0.771    -.0102406    .0137877
+         LD. |   .0177919   .0060174     2.96   0.004     .0059141    .0296698
+        L2D. |   .0072774   .0059411     1.22   0.222    -.0044499    .0190047
+        L3D. |  -.0078822   .0057169    -1.38   0.170    -.0191671    .0034026
+        L4D. |  -.0100011   .0056202    -1.78   0.077    -.0210949    .0010928
+        L5D. |   .0112208   .0055199     2.03   0.044      .000325    .0221166
+             |
+   fed_funds |
+         D1. |   .4317878   .1691127     2.55   0.012     .0979704    .7656051
+             |
+       _cons |   .4505064   .1467089     3.07   0.002     .1609127       .7401
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.538
+Case 3                                                           t =    -3.317
+
+Finite sample (4 variables, 194 observations, 17 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.423    3.559 |   2.852    4.082 |   3.790    5.198 |   0.016    0.103
+ t |  -2.525   -3.595 |  -2.833   -3.937 |  -3.432   -4.581 |   0.014    0.162
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.672   t =  -3.301
+oil_g         long-run =   0.0388   OLS se =  0.0128   HAC:   0.0388 (se  0.0144)
+food_g        long-run =   0.0036   OLS se =  0.0333   HAC:   0.0036 (se  0.0357)
+dep_zar       long-run =   0.1307   OLS se =  0.0335   HAC:   0.1307 (se  0.0323)
+fed_funds     long-run =  -0.1550   OLS se =  0.1279   HAC:  -0.1550 (se  0.1218)
+
+----------------------------------------------------------------------------------------------------
+South Africa  |  Plus policy rate (SARB repo)
+----------------------------------------------------------------------------------------------------
+
+ARDL(1,3,0,2,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(12, 181)    = 286.81
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9500
+                                                        Adj R-squared = 0.9467
+Log likelihood = -24.501987                             Root MSE      = 0.2842
+
+------------------------------------------------------------------------------
+     inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_zaf |
+         L1. |   .8949255   .0298314    30.00   0.000     .8360635    .9537874
+             |
+       oil_g |
+         --. |  -.0023228   .0021069    -1.10   0.272    -.0064801    .0018345
+         L1. |   .0253805   .0029934     8.48   0.000     .0194741    .0312868
+         L2. |  -.0136044   .0031094    -4.38   0.000    -.0197398    -.007469
+         L3. |  -.0060091   .0018368    -3.27   0.001    -.0096335   -.0023848
+             |
+      food_g |   .0013485   .0034797     0.39   0.699    -.0055176    .0082145
+             |
+     dep_zar |
+         --. |   .0094524    .005432     1.74   0.084    -.0012658    .0201707
+         L1. |   .0237695   .0077547     3.07   0.003     .0084682    .0390709
+         L2. |  -.0223506   .0056801    -3.93   0.000    -.0335583    -.011143
+             |
+   fed_funds |
+         --. |   .4096729   .1699224     2.41   0.017     .0743893    .7449564
+         L1. |    -.43246   .1737243    -2.49   0.014    -.7752454   -.0896746
+             |
+   sarb_repo |   .0165868   .0307588     0.54   0.590    -.0441052    .0772788
+       _cons |   .3946868   .1718157     2.30   0.023     .0556675    .7337062
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         43.608              12                   0.0000
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(12) =  14.49
+Prob > chi2 = 0.2703
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_zaf
+
+H0: Model has no omitted variables
+
+F(3, 178) =   0.05
+ Prob > F = 0.9859
+Jarque-Bera =    0.565  (p = 0.7538)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.7599       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(1,3,0,2,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.5796
+                                                        Adj R-squared = 0.5517
+Log likelihood = -24.501987                             Root MSE      = 0.2842
+
+------------------------------------------------------------------------------
+   D.inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_zaf |
+         L1. |  -.1050745   .0298314    -3.52   0.001    -.1639365   -.0462126
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0327783    .011726     2.80   0.006     .0096411    .0559155
+      food_g |   .0128335   .0334539     0.38   0.702    -.0531762    .0788432
+     dep_zar |    .103463   .0271557     3.81   0.000     .0498804    .1570455
+   fed_funds |  -.2168663   .1683014    -1.29   0.199    -.5489514    .1152187
+   sarb_repo |   .1578573   .2761015     0.57   0.568    -.3869343    .7026489
+-------------+----------------------------------------------------------------
+SR           |
+       oil_g |
+         D1. |   -.005767   .0021027    -2.74   0.007    -.0099159   -.0016181
+         LD. |   .0196135   .0021884     8.96   0.000     .0152954    .0239316
+        L2D. |   .0060091   .0018368     3.27   0.001     .0023848    .0096335
+             |
+     dep_zar |
+         D1. |  -.0014189   .0055403    -0.26   0.798    -.0123509    .0095131
+         LD. |   .0223506   .0056801     3.93   0.000      .011143    .0335583
+             |
+   fed_funds |
+         D1. |     .43246   .1737243     2.49   0.014     .0896746    .7752454
+             |
+       _cons |   .3946868   .1718157     2.30   0.023     .0556675    .7337062
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.252
+Case 3                                                           t =    -3.522
+
+Finite sample (5 variables, 194 observations, 6 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.278    3.396 |   2.657    3.858 |   3.477    4.834 |   0.016    0.123
+ t |  -2.549   -3.855 |  -2.855   -4.195 |  -3.450   -4.838 |   0.008    0.177
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.819   t =  -3.935
+oil_g         long-run =   0.0328   OLS se =  0.0117   HAC:   0.0328 (se  0.0113)
+food_g        long-run =   0.0128   OLS se =  0.0335   HAC:   0.0128 (se  0.0341)
+dep_zar       long-run =   0.1035   OLS se =  0.0272   HAC:   0.1035 (se  0.0235)
+fed_funds     long-run =  -0.2169   OLS se =  0.1683   HAC:  -0.2169 (se  0.1584)
+sarb_repo     long-run =   0.1579   OLS se =  0.2761   HAC:   0.1579 (se  0.2737)
+
+----------------------------------------------------------------------------------------------------
+South Africa  |  BIC lag selection
+----------------------------------------------------------------------------------------------------
+
+ARDL(1,3,0,2,1) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(11, 182)    = 314.09
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9500
+                                                        Adj R-squared = 0.9469
+Log likelihood = -24.657702                             Root MSE      = 0.2837
+
+------------------------------------------------------------------------------
+     inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_zaf |
+         L1. |   .9019572   .0267782    33.68   0.000     .8491217    .9547928
+             |
+       oil_g |
+         --. |  -.0022448   .0020979    -1.07   0.286    -.0063841    .0018945
+         L1. |   .0253564   .0029872     8.49   0.000     .0194624    .0312504
+         L2. |  -.0137746   .0030873    -4.46   0.000    -.0198662   -.0076831
+         L3. |    -.00603   .0018328    -3.29   0.001    -.0096463   -.0024136
+             |
+      food_g |   .0007051   .0032624     0.22   0.829    -.0057319    .0071421
+             |
+     dep_zar |
+         --. |   .0089582   .0053437     1.68   0.095    -.0015854    .0195018
+         L1. |   .0238753   .0077371     3.09   0.002     .0086093    .0391414
+         L2. |  -.0227328   .0056247    -4.04   0.000    -.0338308   -.0116348
+             |
+   fed_funds |
+         --. |   .3989806   .1684324     2.37   0.019     .0666492    .7313119
+         L1. |  -.4141352   .1700361    -2.44   0.016    -.7496307   -.0786397
+             |
+       _cons |   .4540624   .1316407     3.45   0.001     .1943242    .7138006
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         44.005              12                   0.0000
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(11) =  15.02
+Prob > chi2 = 0.1814
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_zaf
+
+H0: Model has no omitted variables
+
+F(3, 179) =   0.05
+ Prob > F = 0.9871
+Jarque-Bera =    0.834  (p = 0.6590)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.4956       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(1,3,0,2,1) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.5789
+                                                        Adj R-squared = 0.5535
+Log likelihood = -24.657702                             Root MSE      = 0.2837
+
+------------------------------------------------------------------------------
+   D.inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_zaf |
+         L1. |  -.0980428   .0267782    -3.66   0.000    -.1508783   -.0452072
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |     .03373   .0124463     2.71   0.007     .0091724    .0582876
+      food_g |   .0071917   .0337665     0.21   0.832    -.0594325    .0738159
+     dep_zar |   .1030237   .0289934     3.55   0.000     .0458172    .1602302
+   fed_funds |  -.1545714    .133959    -1.15   0.250    -.4188839     .109741
+-------------+----------------------------------------------------------------
+SR           |
+       oil_g |
+         D1. |  -.0055518   .0020604    -2.69   0.008    -.0096172   -.0014864
+         LD. |   .0198046   .0021553     9.19   0.000     .0155519    .0240573
+        L2D. |     .00603   .0018328     3.29   0.001     .0024136    .0096463
+             |
+     dep_zar |
+         D1. |  -.0011425   .0055058    -0.21   0.836     -.012006    .0097209
+         LD. |   .0227328   .0056247     4.04   0.000     .0116348    .0338308
+             |
+   fed_funds |
+         D1. |   .4141352   .1700361     2.44   0.016     .0786397    .7496307
+             |
+       _cons |   .4540624   .1316407     3.45   0.001     .1943242    .7138006
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.859
+Case 3                                                           t =    -3.661
+
+Finite sample (4 variables, 194 observations, 6 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.461    3.555 |   2.894    4.073 |   3.836    5.173 |   0.010    0.067
+ t |  -2.552   -3.640 |  -2.857   -3.976 |  -3.449   -4.608 |   0.005    0.096
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .r          .          . 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   4.047   t =  -3.722
+oil_g         long-run =   0.0337   OLS se =  0.0124   HAC:   0.0337 (se  0.0125)
+food_g        long-run =   0.0072   OLS se =  0.0338   HAC:   0.0072 (se  0.0332)
+dep_zar       long-run =   0.1030   OLS se =  0.0290   HAC:   0.1030 (se  0.0243)
+fed_funds     long-run =  -0.1546   OLS se =  0.1340   HAC:  -0.1546 (se  0.1159)
+
+----------------------------------------------------------------------------------------------------
+South Africa  |  Longer inflation lags (up to 13)
+----------------------------------------------------------------------------------------------------
+
+ARDL(13,3,0,2,2) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        F(24, 162)    = 161.98
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9600
+                                                        Adj R-squared = 0.9541
+Log likelihood = -1.3580758                             Root MSE      = 0.2619
+
+------------------------------------------------------------------------------
+     inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_zaf |
+         L1. |    .916484   .0699666    13.10   0.000     .7783199    1.054648
+         L2. |  -.0319791   .0891223    -0.36   0.720    -.2079703     .144012
+         L3. |   .0305277   .0812814     0.38   0.708      -.12998    .1910355
+         L4. |  -.0205802   .0810098    -0.25   0.800    -.1805515    .1393911
+         L5. |   .0457995   .0810984     0.56   0.573    -.1143467    .2059458
+         L6. |   .0158992   .0819202     0.19   0.846      -.14587    .1776684
+         L7. |  -.1222286   .0849542    -1.44   0.152    -.2899891    .0455318
+         L8. |   .1558216   .0886351     1.76   0.081    -.0192075    .3308507
+         L9. |  -.1481505   .0874377    -1.69   0.092    -.3208151    .0245141
+        L10. |   .1835389    .083228     2.21   0.029     .0191872    .3478906
+        L11. |  -.0179136   .0825026    -0.22   0.828    -.1808327    .1450055
+        L12. |  -.3533207   .0807421    -4.38   0.000    -.5127634   -.1938779
+        L13. |   .2553292   .0518515     4.92   0.000     .1529372    .3577211
+             |
+       oil_g |
+         --. |  -.0021104   .0021364    -0.99   0.325    -.0063291    .0021083
+         L1. |   .0234746   .0031715     7.40   0.000     .0172118    .0297375
+         L2. |  -.0142206   .0035809    -3.97   0.000     -.021292   -.0071493
+         L3. |  -.0046795    .002378    -1.97   0.051    -.0093754    .0000164
+             |
+      food_g |   .0019602   .0032419     0.60   0.546    -.0044416     .008362
+             |
+     dep_zar |
+         --. |   .0063003    .005126     1.23   0.221    -.0038222    .0164228
+         L1. |   .0249557   .0075579     3.30   0.001      .010031    .0398804
+         L2. |  -.0228019   .0054281    -4.20   0.000    -.0335208    -.012083
+             |
+   fed_funds |
+         --. |   .1228012   .1921466     0.64   0.524    -.2566338    .5022361
+         L1. |   .2233069   .3413874     0.65   0.514    -.4508363    .8974501
+         L2. |  -.3646936   .1952723    -1.87   0.064    -.7503008    .0209137
+             |
+       _cons |   .4294418   .1405982     3.05   0.003     .1518003    .7070832
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         21.080              12                   0.0492
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(24) =  28.21
+Prob > chi2 = 0.2511
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_zaf
+
+H0: Model has no omitted variables
+
+F(3, 159) =   0.20
+ Prob > F = 0.8982
+Jarque-Bera =    2.372  (p = 0.3054)
+
+Cumulative sum test for parameter stability
+
+Sample: 2011m2 thru 2026m8                 Number of obs = 187
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.4926       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(13,3,0,2,2) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        R-squared     = 0.6767
+                                                        Adj R-squared = 0.6288
+Log likelihood = -1.3580756                             Root MSE      = 0.2619
+
+------------------------------------------------------------------------------
+   D.inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_zaf |
+         L1. |  -.0907727   .0280669    -3.23   0.001    -.1461968   -.0353486
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0271452   .0148359     1.83   0.069    -.0021515    .0564418
+      food_g |   .0215949   .0377834     0.57   0.568    -.0530166    .0962064
+     dep_zar |   .0931347   .0353754     2.63   0.009     .0232784     .162991
+   fed_funds |  -.2047477   .1446766    -1.42   0.159    -.4904428    .0809474
+-------------+----------------------------------------------------------------
+SR           |
+     inf_zaf |
+         LD. |   .0072567   .0651705     0.11   0.911    -.1214366      .13595
+        L2D. |  -.0247225   .0537706    -0.46   0.646    -.1309041    .0814592
+        L3D. |   .0058053   .0549998     0.11   0.916    -.1028038    .1144143
+        L4D. |  -.0147749    .054211    -0.27   0.786    -.1218263    .0922764
+        L5D. |   .0310246   .0542099     0.57   0.568    -.0760246    .1380737
+        L6D. |   .0469238    .053982     0.87   0.386    -.0596754    .1535229
+        L7D. |  -.0753049    .055797    -1.35   0.179     -.185488    .0348783
+        L8D. |   .0805167   .0562267     1.43   0.154     -.030515    .1915484
+        L9D. |  -.0676338   .0545719    -1.24   0.217    -.1753978    .0401303
+       L10D. |   .1159051   .0520911     2.23   0.027       .01304    .2187702
+       L11D. |   .0979915   .0529028     1.85   0.066    -.0064766    .2024596
+       L12D. |  -.2553292   .0518515    -4.92   0.000    -.3577211   -.1529372
+             |
+       oil_g |
+         D1. |  -.0045745    .002124    -2.15   0.033    -.0087689   -.0003801
+         LD. |   .0189001   .0022592     8.37   0.000     .0144389    .0233614
+        L2D. |   .0046795    .002378     1.97   0.051    -.0000164    .0093754
+             |
+     dep_zar |
+         D1. |  -.0021538   .0052462    -0.41   0.682    -.0125134    .0082059
+         LD. |   .0228019   .0054281     4.20   0.000      .012083    .0335208
+             |
+   fed_funds |
+         D1. |   .1413867   .1923781     0.73   0.463    -.2385055    .5212788
+         LD. |   .3646936   .1952723     1.87   0.064    -.0209137    .7503008
+             |
+       _cons |   .4294418   .1405982     3.05   0.003     .1518003    .7070832
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.698
+Case 3                                                           t =    -3.234
+
+Finite sample (4 variables, 187 observations, 19 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.415    3.563 |   2.844    4.088 |   3.783    5.212 |   0.012    0.084
+ t |  -2.518   -3.585 |  -2.827   -3.929 |  -3.429   -4.577 |   0.017    0.181
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.634   t =  -3.222
+oil_g         long-run =   0.0271   OLS se =  0.0148   HAC:   0.0271 (se  0.0150)
+food_g        long-run =   0.0216   OLS se =  0.0378   HAC:   0.0216 (se  0.0386)
+dep_zar       long-run =   0.0931   OLS se =  0.0354   HAC:   0.0931 (se  0.0312)
+fed_funds     long-run =  -0.2047   OLS se =  0.1447   HAC:  -0.2047 (se  0.1431)
+
+----------------------------------------------------------------------------------------------------
+South Africa  |  Pre-COVID sample (2010-2019)
+----------------------------------------------------------------------------------------------------
+
+ARDL(1,3,0,4,0) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        F(12, 101)    =  87.89
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9126
+                                                        Adj R-squared = 0.9022
+Log likelihood = -14.867719                             Root MSE      = 0.2929
+
+------------------------------------------------------------------------------
+     inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_zaf |
+         L1. |   .8188725   .0457409    17.90   0.000     .7281349    .9096101
+             |
+       oil_g |
+         --. |  -.0006737   .0032232    -0.21   0.835    -.0070676    .0057202
+         L1. |   .0231463   .0044414     5.21   0.000     .0143358    .0319567
+         L2. |  -.0116939   .0046378    -2.52   0.013     -.020894   -.0024938
+         L3. |  -.0057666    .003072    -1.88   0.063    -.0118606    .0003275
+             |
+      food_g |  -.0049559   .0047885    -1.03   0.303    -.0144549    .0045431
+             |
+     dep_zar |
+         --. |   .0007084   .0073569     0.10   0.923    -.0138857    .0153025
+         L1. |   .0319548   .0108142     2.95   0.004     .0105024    .0534072
+         L2. |  -.0229442    .011101    -2.07   0.041    -.0449656   -.0009229
+         L3. |  -.0099662   .0107115    -0.93   0.354     -.031215    .0112825
+         L4. |   .0130989   .0068946     1.90   0.060    -.0005781     .026776
+             |
+   fed_funds |  -.1174442   .0480464    -2.44   0.016    -.2127554   -.0221331
+       _cons |   .9451031   .2472936     3.82   0.000      .454539    1.435667
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         35.919              12                   0.0003
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(12) =  10.42
+Prob > chi2 = 0.5788
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_zaf
+
+H0: Model has no omitted variables
+
+F(3, 98) =   0.35
+Prob > F = 0.7881
+Jarque-Bera =    4.362  (p = 0.1129)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2019m12                Number of obs = 114
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.4684       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(1,3,0,4,0) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        R-squared     = 0.5170
+                                                        Adj R-squared = 0.4596
+Log likelihood = -14.867719                             Root MSE      = 0.2929
+
+------------------------------------------------------------------------------
+   D.inf_zaf | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_zaf |
+         L1. |  -.1811275   .0457409    -3.96   0.000    -.2718651   -.0903899
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0276717   .0089251     3.10   0.003     .0099667    .0453767
+      food_g |  -.0273614   .0246039    -1.11   0.269    -.0761689    .0214461
+     dep_zar |   .0709538   .0208934     3.40   0.001      .029507    .1124007
+   fed_funds |  -.6484064    .224116    -2.89   0.005    -1.092992   -.2038206
+-------------+----------------------------------------------------------------
+SR           |
+       oil_g |
+         D1. |  -.0056858   .0030982    -1.84   0.069    -.0118317    .0004601
+         LD. |   .0174605    .003215     5.43   0.000     .0110829    .0238381
+        L2D. |   .0057666    .003072     1.88   0.063    -.0003275    .0118606
+             |
+     dep_zar |
+         D1. |  -.0121433   .0076809    -1.58   0.117    -.0273801    .0030935
+         LD. |   .0198115   .0078536     2.52   0.013     .0042321    .0353909
+        L2D. |  -.0031327   .0072006    -0.44   0.664    -.0174168    .0111514
+        L3D. |  -.0130989   .0068946    -1.90   0.060     -.026776    .0005781
+             |
+       _cons |   .9451031   .2472936     3.82   0.000      .454539    1.435667
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.601
+Case 3                                                           t =    -3.960
+
+Finite sample (4 variables, 114 observations, 7 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.471    3.603 |   2.919    4.151 |   3.911    5.334 |   0.017    0.100
+ t |  -2.537   -3.626 |  -2.851   -3.975 |  -3.464   -4.641 |   0.002    0.052
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.388   t =  -3.861
+oil_g         long-run =   0.0277   OLS se =  0.0089   HAC:   0.0277 (se  0.0080)
+food_g        long-run =  -0.0274   OLS se =  0.0246   HAC:  -0.0274 (se  0.0222)
+dep_zar       long-run =   0.0710   OLS se =  0.0209   HAC:   0.0710 (se  0.0196)
+fed_funds     long-run =  -0.6484   OLS se =  0.2241   HAC:  -0.6484 (se  0.1558)
+
+----------------------------------------------------------------------------------------------------
+Namibia  |  Baseline
+----------------------------------------------------------------------------------------------------
+
+ARDL(3,2,0,3,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(12, 181)    = 230.54
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9386
+                                                        Adj R-squared = 0.9345
+Log likelihood = -84.596453                             Root MSE      = 0.3874
+
+------------------------------------------------------------------------------
+     inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_nam |
+         L1. |   .9164237     .06633    13.82   0.000     .7855443    1.047303
+         L2. |   .2073304    .088968     2.33   0.021     .0317824    .3828783
+         L3. |  -.2015853   .0617476    -3.26   0.001    -.3234231   -.0797476
+             |
+       oil_g |
+         --. |   .0008038   .0028129     0.29   0.775    -.0047464    .0063541
+         L1. |   .0175171   .0040494     4.33   0.000     .0095269    .0255073
+         L2. |  -.0142588   .0029126    -4.90   0.000    -.0200058   -.0085118
+             |
+      food_g |   .0041582   .0046721     0.89   0.375    -.0050606    .0133771
+             |
+     dep_nad |
+         --. |   .0091133    .007377     1.24   0.218    -.0054427    .0236693
+         L1. |   .0179606   .0106439     1.69   0.093    -.0030414    .0389627
+         L2. |  -.0018406   .0105045    -0.18   0.861    -.0225677    .0188865
+         L3. |  -.0110386   .0069704    -1.58   0.115    -.0247923    .0027151
+             |
+   fed_funds |      .0057   .0175427     0.32   0.746    -.0289145    .0403144
+       _cons |   .2892218   .1251092     2.31   0.022     .0423617    .5360819
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         44.011              12                   0.0000
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(12) =  13.63
+Prob > chi2 = 0.3247
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_nam
+
+H0: Model has no omitted variables
+
+F(3, 178) =   0.67
+ Prob > F = 0.5707
+Jarque-Bera =    4.315  (p = 0.1156)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.6070       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(3,2,0,3,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.3431
+                                                        Adj R-squared = 0.2996
+Log likelihood = -84.596453                             Root MSE      = 0.3874
+
+------------------------------------------------------------------------------
+   D.inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_nam |
+         L1. |  -.0778313   .0251256    -3.10   0.002     -.127408   -.0282546
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0521921   .0196502     2.66   0.009     .0134191     .090965
+      food_g |   .0534261   .0677465     0.79   0.431    -.0802484    .1871007
+     dep_nad |   .1823778   .0588313     3.10   0.002     .0662945    .2984612
+   fed_funds |   .0732353   .2285837     0.32   0.749    -.3777962    .5242667
+-------------+----------------------------------------------------------------
+SR           |
+     inf_nam |
+         LD. |   -.005745   .0621889    -0.09   0.926    -.1284535    .1169635
+        L2D. |   .2015853   .0617476     3.26   0.001     .0797476    .3234231
+             |
+       oil_g |
+         D1. |  -.0032583   .0026825    -1.21   0.226    -.0085513    .0020347
+         LD. |   .0142588   .0029126     4.90   0.000     .0085118    .0200058
+             |
+     dep_nad |
+         D1. |  -.0050814   .0078582    -0.65   0.519    -.0205869    .0104241
+         LD. |   .0128792   .0075442     1.71   0.090    -.0020066    .0277651
+        L2D. |   .0110386   .0069704     1.58   0.115    -.0027151    .0247923
+             |
+       _cons |   .2892218   .1251092     2.31   0.022     .0423618    .5360819
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     3.594
+Case 3                                                           t =    -3.098
+
+Finite sample (4 variables, 194 observations, 7 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.457    3.556 |   2.890    4.074 |   3.832    5.176 |   0.015    0.095
+ t |  -2.550   -3.636 |  -2.855   -3.972 |  -3.448   -4.606 |   0.027    0.241
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.280   t =  -3.189
+oil_g         long-run =   0.0522   OLS se =  0.0197   HAC:   0.0522 (se  0.0178)
+food_g        long-run =   0.0534   OLS se =  0.0677   HAC:   0.0534 (se  0.0601)
+dep_nad       long-run =   0.1824   OLS se =  0.0588   HAC:   0.1824 (se  0.0513)
+fed_funds     long-run =   0.0732   OLS se =  0.2286   HAC:   0.0732 (se  0.1919)
+
+----------------------------------------------------------------------------------------------------
+Namibia  |  Plus policy rate (SARB repo)
+----------------------------------------------------------------------------------------------------
+
+ARDL(3,2,0,4,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(15, 178)    = 190.98
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9415
+                                                        Adj R-squared = 0.9366
+Log likelihood = -79.889741                             Root MSE      = 0.3813
+
+------------------------------------------------------------------------------
+     inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_nam |
+         L1. |   .8779977   .0667323    13.16   0.000     .7463094    1.009686
+         L2. |    .197974   .0877001     2.26   0.025     .0249084    .3710397
+         L3. |  -.2051897   .0608087    -3.37   0.001    -.3251883    -.085191
+             |
+       oil_g |
+         --. |   .0003998   .0028522     0.14   0.889    -.0052286    .0060283
+         L1. |    .017086   .0039953     4.28   0.000     .0092018    .0249702
+         L2. |  -.0124126   .0029372    -4.23   0.000    -.0182088   -.0066163
+             |
+      food_g |   .0066612   .0047829     1.39   0.165    -.0027774    .0160997
+             |
+     dep_nad |
+         --. |   .0106776   .0072932     1.46   0.145    -.0037147    .0250698
+         L1. |   .0157917   .0105586     1.50   0.137    -.0050443    .0366278
+         L2. |   .0037115   .0106933     0.35   0.729    -.0173905    .0248135
+         L3. |  -.0217409   .0103251    -2.11   0.037    -.0421162   -.0013655
+         L4. |   .0102973   .0065901     1.56   0.120    -.0027076    .0233021
+             |
+   fed_funds |
+         --. |   .2966772   .2211624     1.34   0.181    -.1397604    .7331149
+         L1. |  -.3448082   .2261381    -1.52   0.129    -.7910648    .1014484
+             |
+   sarb_repo |   .1074768   .0438135     2.45   0.015      .021016    .1939376
+       _cons |  -.0686926   .2134531    -0.32   0.748     -.489917    .3525317
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         43.709              12                   0.0000
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(15) =  14.56
+Prob > chi2 = 0.4836
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_nam
+
+H0: Model has no omitted variables
+
+F(3, 175) =   1.07
+ Prob > F = 0.3636
+Jarque-Bera =    3.340  (p = 0.1882)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.7830       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(3,2,0,4,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.3742
+                                                        Adj R-squared = 0.3215
+Log likelihood = -79.889741                             Root MSE      = 0.3813
+
+------------------------------------------------------------------------------
+   D.inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_nam |
+         L1. |  -.1292179   .0304032    -4.25   0.000     -.189215   -.0692208
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0392613   .0128779     3.05   0.003     .0138483    .0646742
+      food_g |     .05155   .0404758     1.27   0.204    -.0283242    .1314242
+     dep_nad |   .1450041   .0345369     4.20   0.000     .0768497    .2131585
+   fed_funds |   -.372479   .1836914    -2.03   0.044     -.734972   -.0099859
+   sarb_repo |   .8317487   .2883017     2.88   0.004     .2628197    1.400678
+-------------+----------------------------------------------------------------
+SR           |
+     inf_nam |
+         LD. |   .0072157   .0614014     0.12   0.907    -.1139526     .128384
+        L2D. |   .2051897   .0608087     3.37   0.001      .085191    .3251883
+             |
+       oil_g |
+         D1. |  -.0046734   .0026843    -1.74   0.083    -.0099707    .0006238
+         LD. |   .0124126   .0029372     4.23   0.000     .0066163    .0182088
+             |
+     dep_nad |
+         D1. |  -.0080596   .0079077    -1.02   0.309    -.0236645    .0075454
+         LD. |   .0077321   .0076643     1.01   0.314    -.0073924    .0228566
+        L2D. |   .0114436   .0069723     1.64   0.103    -.0023155    .0252027
+        L3D. |  -.0102973   .0065901    -1.56   0.120    -.0233021    .0027076
+             |
+   fed_funds |
+         D1. |   .3448082   .2261381     1.52   0.129    -.1014484    .7910648
+             |
+       _cons |  -.0686926   .2134531    -0.32   0.748     -.489917    .3525317
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     4.374
+Case 3                                                           t =    -4.250
+
+Finite sample (5 variables, 194 observations, 9 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.268    3.397 |   2.646    3.860 |   3.464    4.840 |   0.002    0.022
+ t |  -2.541   -3.841 |  -2.848   -4.184 |  -3.444   -4.829 |   0.001    0.043
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .r         .r          . 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   3.875   t =  -4.053
+oil_g         long-run =   0.0393   OLS se =  0.0129   HAC:   0.0393 (se  0.0124)
+food_g        long-run =   0.0516   OLS se =  0.0405   HAC:   0.0516 (se  0.0388)
+dep_nad       long-run =   0.1450   OLS se =  0.0345   HAC:   0.1450 (se  0.0329)
+fed_funds     long-run =  -0.3725   OLS se =  0.1837   HAC:  -0.3725 (se  0.1625)
+sarb_repo     long-run =   0.8317   OLS se =  0.2883   HAC:   0.8317 (se  0.2341)
+
+----------------------------------------------------------------------------------------------------
+Namibia  |  BIC lag selection
+----------------------------------------------------------------------------------------------------
+
+ARDL(1,2,0,0,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(7, 186)     = 369.74
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9330
+                                                        Adj R-squared = 0.9304
+Log likelihood = -93.115684                             Root MSE      = 0.3994
+
+------------------------------------------------------------------------------
+     inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_nam |
+         L1. |   .9153849   .0223862    40.89   0.000     .8712213    .9595485
+             |
+       oil_g |
+         --. |   .0017673    .002829     0.62   0.533    -.0038138    .0073483
+         L1. |   .0149696    .003996     3.75   0.000     .0070862    .0228529
+         L2. |  -.0113365   .0025775    -4.40   0.000    -.0164214   -.0062515
+             |
+      food_g |   .0047321   .0045936     1.03   0.304    -.0043303    .0137944
+     dep_nad |   .0185722   .0034997     5.31   0.000      .011668    .0254764
+   fed_funds |   .0052671   .0179932     0.29   0.770      -.03023    .0407641
+       _cons |   .2979453   .1155353     2.58   0.011     .0700172    .5258735
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         40.381              12                   0.0001
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+    chi2(7) =   5.84
+Prob > chi2 = 0.5583
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_nam
+
+H0: Model has no omitted variables
+
+F(3, 183) =   0.75
+ Prob > F = 0.5238
+Jarque-Bera =    3.227  (p = 0.1992)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.9145       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(1,2,0,0,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.2828
+                                                        Adj R-squared = 0.2558
+Log likelihood = -93.115684                             Root MSE      = 0.3994
+
+------------------------------------------------------------------------------
+   D.inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_nam |
+         L1. |  -.0846151   .0223862    -3.78   0.000    -.1287787   -.0404515
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0638226   .0188789     3.38   0.001     .0265783    .1010669
+      food_g |   .0559248   .0597485     0.94   0.350     -.061947    .1737966
+     dep_nad |   .2194906   .0600866     3.65   0.000     .1009518    .3380294
+   fed_funds |   .0622472   .2140406     0.29   0.772    -.3600121    .4845065
+-------------+----------------------------------------------------------------
+SR           |
+       oil_g |
+         D1. |  -.0036331   .0024998    -1.45   0.148    -.0085648    .0012986
+         LD. |   .0113365   .0025775     4.40   0.000     .0062515    .0164214
+             |
+       _cons |   .2979453   .1155353     2.58   0.011     .0700172    .5258735
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     7.885
+Case 3                                                           t =    -3.780
+
+Finite sample (4 variables, 194 observations, 2 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.475    3.554 |   2.909    4.070 |   3.853    5.164 |   0.000    0.000
+ t |  -2.562   -3.656 |  -2.865   -3.990 |  -3.456   -4.618 |   0.004    0.078
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .r          .          . 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   7.665   t =  -4.208
+oil_g         long-run =   0.0638   OLS se =  0.0189   HAC:   0.0638 (se  0.0184)
+food_g        long-run =   0.0559   OLS se =  0.0597   HAC:   0.0559 (se  0.0564)
+dep_nad       long-run =   0.2195   OLS se =  0.0601   HAC:   0.2195 (se  0.0574)
+fed_funds     long-run =   0.0622   OLS se =  0.2140   HAC:   0.0622 (se  0.1897)
+
+----------------------------------------------------------------------------------------------------
+Namibia  |  Longer inflation lags (up to 13)
+----------------------------------------------------------------------------------------------------
+
+ARDL(13,2,0,0,0) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        F(19, 167)    = 156.87
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9469
+                                                        Adj R-squared = 0.9409
+Log likelihood = -68.126717                             Root MSE      = 0.3686
+
+------------------------------------------------------------------------------
+     inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_nam |
+         L1. |   .9919623   .0697898    14.21   0.000     .8541784    1.129746
+         L2. |   .0376685   .0971828     0.39   0.699    -.1541967    .2295337
+         L3. |  -.0768341   .0945779    -0.81   0.418    -.2635564    .1098883
+         L4. |  -.0250463   .0958521    -0.26   0.794    -.2142844    .1641917
+         L5. |  -.1313534   .0953344    -1.38   0.170    -.3195692    .0568625
+         L6. |   .1432481    .096144     1.49   0.138    -.0465662    .3330623
+         L7. |   .0927669   .0957616     0.97   0.334    -.0962925    .2818262
+         L8. |  -.0464645   .0916527    -0.51   0.613    -.2274119    .1344828
+         L9. |   -.018322   .0895257    -0.20   0.838    -.1950701     .158426
+        L10. |   -.089444   .0896783    -1.00   0.320    -.2664934    .0876053
+        L11. |   .1477838   .0904527     1.63   0.104    -.0307944     .326362
+        L12. |  -.3510526   .0908172    -3.87   0.000    -.5303504   -.1717547
+        L13. |    .241856   .0628544     3.85   0.000     .1177644    .3659476
+             |
+       oil_g |
+         --. |   .0032281   .0027571     1.17   0.243    -.0022152    .0086714
+         L1. |   .0118968   .0040089     2.97   0.003     .0039822    .0198114
+         L2. |  -.0104716   .0025448    -4.11   0.000    -.0154957   -.0054475
+             |
+      food_g |   .0017834    .004752     0.38   0.708    -.0075984    .0111652
+     dep_nad |   .0142052   .0034622     4.10   0.000     .0073699    .0210405
+   fed_funds |  -.0003001   .0167275    -0.02   0.986    -.0333248    .0327246
+       _cons |   .3280086   .1393425     2.35   0.020     .0529087    .6031085
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         18.006              12                   0.1155
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(19) =  21.94
+Prob > chi2 = 0.2873
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_nam
+
+H0: Model has no omitted variables
+
+F(3, 164) =   0.35
+ Prob > F = 0.7926
+Jarque-Bera =   17.600  (p = 0.0002)
+
+Cumulative sum test for parameter stability
+
+Sample: 2011m2 thru 2026m8                 Number of obs = 187
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       1.3215       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(13,2,0,0,0) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        R-squared     = 0.4340
+                                                        Adj R-squared = 0.3696
+Log likelihood = -68.126717                             Root MSE      = 0.3686
+
+------------------------------------------------------------------------------
+   D.inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_nam |
+         L1. |  -.0832314   .0270811    -3.07   0.002    -.1366968    -.029766
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0559082   .0202016     2.77   0.006     .0160247    .0957917
+      food_g |   .0214272   .0597469     0.36   0.720    -.0965293    .1393837
+     dep_nad |    .170671   .0632888     2.70   0.008     .0457218    .2956202
+   fed_funds |  -.0036058   .2009351    -0.02   0.986    -.4003061    .3930946
+-------------+----------------------------------------------------------------
+SR           |
+     inf_nam |
+         LD. |   .0751937   .0672494     1.12   0.265    -.0575748    .2079621
+        L2D. |   .1128622   .0661521     1.71   0.090      -.01774    .2434643
+        L3D. |   .0360281   .0658383     0.55   0.585    -.0939546    .1660108
+        L4D. |   .0109818   .0656986     0.17   0.867    -.1187249    .1406885
+        L5D. |  -.1203716   .0661178    -1.82   0.070    -.2509061     .010163
+        L6D. |   .0228765   .0662608     0.35   0.730    -.1079403    .1536933
+        L7D. |   .1156434   .0663278     1.74   0.083    -.0153057    .2465924
+        L8D. |   .0691788   .0627121     1.10   0.272    -.0546318    .1929895
+        L9D. |   .0508568   .0628069     0.81   0.419    -.0731411    .1748547
+       L10D. |  -.0385872   .0629176    -0.61   0.541    -.1628037    .0856292
+       L11D. |   .1091966   .0626677     1.74   0.083    -.0145264    .2329196
+       L12D. |   -.241856   .0628544    -3.85   0.000    -.3659476   -.1177644
+             |
+       oil_g |
+         D1. |  -.0014252   .0024347    -0.59   0.559     -.006232    .0033815
+         LD. |   .0104716   .0025448     4.11   0.000     .0054475    .0154957
+             |
+       _cons |   .3280086   .1393425     2.35   0.020     .0529087    .6031085
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     5.217
+Case 3                                                           t =    -3.073
+
+Finite sample (4 variables, 187 observations, 14 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.433    3.561 |   2.864    4.084 |   3.805    5.200 |   0.001    0.010
+ t |  -2.531   -3.606 |  -2.839   -3.947 |  -3.437   -4.589 |   0.028    0.237
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   5.115   t =  -3.327
+oil_g         long-run =   0.0559   OLS se =  0.0202   HAC:   0.0559 (se  0.0166)
+food_g        long-run =   0.0214   OLS se =  0.0597   HAC:   0.0214 (se  0.0546)
+dep_nad       long-run =   0.1707   OLS se =  0.0633   HAC:   0.1707 (se  0.0517)
+fed_funds     long-run =  -0.0036   OLS se =  0.2009   HAC:  -0.0036 (se  0.1530)
+
+----------------------------------------------------------------------------------------------------
+Namibia  |  Pre-COVID sample (2010-2019)
+----------------------------------------------------------------------------------------------------
+
+ARDL(3,2,6,0,2) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        F(17, 96)     =  85.56
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9381
+                                                        Adj R-squared = 0.9271
+Log likelihood = -41.021967                             Root MSE      = 0.3779
+
+------------------------------------------------------------------------------
+     inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_nam |
+         L1. |   .8817987   .0782311    11.27   0.000     .7265113    1.037086
+         L2. |   .2985256   .1065677     2.80   0.006     .0869904    .5100609
+         L3. |  -.2879176   .0754277    -3.82   0.000    -.4376404   -.1381949
+             |
+       oil_g |
+         --. |   .0009597    .004381     0.22   0.827    -.0077365    .0096559
+         L1. |   .0168652   .0062585     2.69   0.008     .0044421    .0292883
+         L2. |  -.0168976   .0044064    -3.83   0.000    -.0256442    -.008151
+             |
+      food_g |
+         --. |   .0298809   .0121109     2.47   0.015     .0058411    .0539208
+         L1. |  -.0310672    .018214    -1.71   0.091    -.0672217    .0050873
+         L2. |    .014185   .0178211     0.80   0.428    -.0211895    .0495595
+         L3. |  -.0195422   .0178575    -1.09   0.277    -.0549891    .0159048
+         L4. |   .0411054    .017927     2.29   0.024     .0055206    .0766903
+         L5. |  -.0424555   .0180539    -2.35   0.021    -.0782921   -.0066188
+         L6. |   .0256935   .0115843     2.22   0.029     .0026988    .0486881
+             |
+     dep_nad |   .0192259   .0048287     3.98   0.000     .0096411    .0288108
+             |
+   fed_funds |
+         --. |   .9215898   .6590109     1.40   0.165    -.3865364    2.229716
+         L1. |   .0986162   1.043851     0.09   0.925    -1.973412    2.170645
+         L2. |  -1.056495   .6400778    -1.65   0.102    -2.327039    .2140498
+             |
+       _cons |    .414044   .1943845     2.13   0.036     .0281937    .7998943
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         12.052              12                   0.4415
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(17) =  13.46
+Prob > chi2 = 0.7048
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_nam
+
+H0: Model has no omitted variables
+
+F(3, 93) =   0.64
+Prob > F = 0.5896
+Jarque-Bera =    5.109  (p = 0.0777)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2019m12                Number of obs = 114
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.5767       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(3,2,6,0,2) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        R-squared     = 0.4628
+                                                        Adj R-squared = 0.3677
+Log likelihood = -41.021968                             Root MSE      = 0.3779
+
+------------------------------------------------------------------------------
+   D.inf_nam | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_nam |
+         L1. |  -.1075933   .0314782    -3.42   0.001     -.170077   -.0451095
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0086187   .0269192     0.32   0.750    -.0448154    .0620528
+      food_g |   .1654384   .1100094     1.50   0.136    -.0529286    .3838054
+     dep_nad |   .1786909   .0684726     2.61   0.011      .042774    .3146079
+   fed_funds |  -.3372762   .5697469    -0.59   0.555    -1.468215    .7936624
+-------------+----------------------------------------------------------------
+SR           |
+     inf_nam |
+         LD. |   -.010608   .0769239    -0.14   0.891    -.1633008    .1420848
+        L2D. |   .2879176   .0754277     3.82   0.000     .1381949    .4376404
+             |
+       oil_g |
+         D1. |   .0000324   .0044509     0.01   0.994    -.0088025    .0088674
+         LD. |   .0168976   .0044064     3.83   0.000      .008151    .0256442
+             |
+      food_g |
+         D1. |   .0120809   .0123812     0.98   0.332    -.0124956    .0366574
+         LD. |  -.0189863   .0132675    -1.43   0.156    -.0453221    .0073495
+        L2D. |  -.0048013   .0122381    -0.39   0.696    -.0290937    .0194911
+        L3D. |  -.0243435   .0115981    -2.10   0.038    -.0473655   -.0013214
+        L4D. |    .016762   .0115906     1.45   0.151    -.0062451    .0397691
+        L5D. |  -.0256935   .0115843    -2.22   0.029    -.0486881   -.0026988
+             |
+   fed_funds |
+         D1. |   .9578785    .646816     1.48   0.142    -.3260411    2.241798
+         LD. |   1.056495   .6400778     1.65   0.102    -.2140498    2.327039
+             |
+       _cons |    .414044   .1943845     2.13   0.036     .0281937    .7998943
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     5.916
+Case 3                                                           t =    -3.418
+
+Finite sample (4 variables, 114 observations, 12 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.443    3.610 |   2.889    4.163 |   3.878    5.362 |   0.000    0.005
+ t |  -2.516   -3.595 |  -2.833   -3.950 |  -3.452   -4.625 |   0.011    0.136
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   5.692   t =  -3.535
+oil_g         long-run =   0.0086   OLS se =  0.0269   HAC:   0.0086 (se  0.0221)
+food_g        long-run =   0.1654   OLS se =  0.1100   HAC:   0.1654 (se  0.0885)
+dep_nad       long-run =   0.1787   OLS se =  0.0685   HAC:   0.1787 (se  0.0610)
+fed_funds     long-run =  -0.3373   OLS se =  0.5697   HAC:  -0.3373 (se  0.5215)
+
+----------------------------------------------------------------------------------------------------
+Malawi  |  Baseline
+----------------------------------------------------------------------------------------------------
+
+ARDL(5,1,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        F(11, 182)    = 876.59
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9815
+                                                        Adj R-squared = 0.9804
+Log likelihood = -311.71917                             Root MSE      = 1.2458
+
+------------------------------------------------------------------------------
+     inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_mwi |
+         L1. |   1.157154   .0694741    16.66   0.000     1.020076    1.294232
+         L2. |  -.0991503   .1063103    -0.93   0.352    -.3089095     .110609
+         L3. |   .0032646    .106767     0.03   0.976    -.2073957    .2139249
+         L4. |  -.2324242   .1084264    -2.14   0.033    -.4463586   -.0184898
+         L5. |   .1199452   .0672154     1.78   0.076    -.0126765    .2525668
+             |
+       oil_g |
+         --. |   .0192753   .0081812     2.36   0.020     .0031332    .0354175
+         L1. |  -.0149605   .0075127    -1.99   0.048    -.0297837   -.0001374
+             |
+      food_g |  -.0114057   .0135082    -0.84   0.400    -.0380585    .0152471
+             |
+     dep_mwk |
+         --. |   .1004701   .0143758     6.99   0.000     .0721055    .1288347
+         L1. |   -.080747   .0151135    -5.34   0.000    -.1105673   -.0509268
+             |
+   fed_funds |   .0887181   .0666821     1.33   0.185    -.0428513    .2202875
+       _cons |   .5876453   .2654092     2.21   0.028     .0639707     1.11132
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         17.548              12                   0.1301
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(11) =  45.73
+Prob > chi2 = 0.0000
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_mwi
+
+H0: Model has no omitted variables
+
+F(3, 179) =   7.20
+ Prob > F = 0.0001
+Jarque-Bera =  174.664  (p = 0.0000)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       1.1211       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(5,1,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.3626
+                                                        Adj R-squared = 0.3241
+Log likelihood = -311.71917                             Root MSE      = 1.2458
+
+------------------------------------------------------------------------------
+   D.inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_mwi |
+         L1. |  -.0512108   .0186494    -2.75   0.007    -.0880077    -.014414
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0842562   .0920362     0.92   0.361    -.0973389    .2658512
+      food_g |  -.2227201   .2572582    -0.87   0.388    -.7303121    .2848719
+     dep_mwk |   .3851349   .1117928     3.45   0.001     .1645583    .6057114
+   fed_funds |   1.732409   1.042099     1.66   0.098    -.3237394    3.788557
+-------------+----------------------------------------------------------------
+SR           |
+     inf_mwi |
+         LD. |   .2083647   .0659892     3.16   0.002     .0781626    .3385669
+        L2D. |   .1092145   .0677836     1.61   0.109    -.0245283    .2429572
+        L3D. |   .1124791   .0683998     1.64   0.102    -.0224796    .2474377
+        L4D. |  -.1199452   .0672154    -1.78   0.076    -.2525668    .0126765
+             |
+       oil_g |
+         D1. |   .0149605   .0075127     1.99   0.048     .0001374    .0297837
+             |
+     dep_mwk |
+         D1. |    .080747   .0151135     5.34   0.000     .0509268    .1105673
+             |
+       _cons |   .5876453   .2654092     2.21   0.028     .0639707     1.11132
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     2.067
+Case 3                                                           t =    -2.746
+
+Finite sample (4 variables, 194 observations, 6 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.461    3.555 |   2.894    4.073 |   3.836    5.173 |   0.181    0.502
+ t |  -2.552   -3.640 |  -2.857   -3.976 |  -3.449   -4.608 |   0.065    0.374
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .a         .a         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   2.055   t =  -2.818
+oil_g         long-run =   0.0843   OLS se =  0.0920   HAC:   0.0843 (se  0.0738)
+food_g        long-run =  -0.2227   OLS se =  0.2573   HAC:  -0.2227 (se  0.2298)
+dep_mwk       long-run =   0.3851   OLS se =  0.1118   HAC:   0.3851 (se  0.0975)
+fed_funds     long-run =   1.7324   OLS se =  1.0421   HAC:   1.7324 (se  1.0017)
+
+----------------------------------------------------------------------------------------------------
+Malawi  |  BIC lag selection
+----------------------------------------------------------------------------------------------------
+
+ARDL(2,0,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                           Number of obs =     194
+                                                       F(7, 186)     = 1324.72
+                                                       Prob > F      =  0.0000
+                                                       R-squared     =  0.9803
+                                                       Adj R-squared =  0.9796
+Log likelihood = -317.50551                            Root MSE      =  1.2697
+
+------------------------------------------------------------------------------
+     inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_mwi |
+         L1. |   1.196768   .0675492    17.72   0.000     1.063507    1.330029
+         L2. |  -.2496606    .063948    -3.90   0.000    -.3758172   -.1235039
+             |
+       oil_g |   .0059339   .0044688     1.33   0.186    -.0028822    .0147499
+      food_g |  -.0121846   .0137123    -0.89   0.375    -.0392363     .014867
+             |
+     dep_mwk |
+         --. |   .0906271   .0141099     6.42   0.000      .062791    .1184631
+         L1. |  -.0689875   .0149208    -4.62   0.000    -.0984232   -.0395518
+             |
+   fed_funds |   .0862855   .0678757     1.27   0.205    -.0476196    .2201907
+       _cons |   .5988664   .2661026     2.25   0.026     .0738993    1.123834
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         23.122              12                   0.0267
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+    chi2(7) =  42.05
+Prob > chi2 = 0.0000
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_mwi
+
+H0: Model has no omitted variables
+
+F(3, 183) =   6.90
+ Prob > F = 0.0002
+Jarque-Bera =  141.809  (p = 0.0000)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       1.3078       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(2,0,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.3234
+                                                        Adj R-squared = 0.2980
+Log likelihood = -317.50551                             Root MSE      = 1.2697
+
+------------------------------------------------------------------------------
+   D.inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_mwi |
+         L1. |  -.0528929   .0188852    -2.80   0.006    -.0901495   -.0156362
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .1121863   .0937151     1.20   0.233    -.0726949    .2970674
+      food_g |   -.230364   .2536615    -0.91   0.365    -.7307875    .2700595
+     dep_mwk |   .4091209   .1070258     3.82   0.000     .1979805    .6202614
+   fed_funds |   1.631327   1.034105     1.58   0.116    -.4087561    3.671409
+-------------+----------------------------------------------------------------
+SR           |
+     inf_mwi |
+         LD. |   .2496606    .063948     3.90   0.000     .1235039    .3758172
+             |
+     dep_mwk |
+         D1. |   .0689875   .0149208     4.62   0.000     .0395518    .0984232
+             |
+       _cons |   .5988664   .2661025     2.25   0.026     .0738993    1.123834
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     2.545
+Case 3                                                           t =    -2.801
+
+Finite sample (4 variables, 194 observations, 2 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.475    3.554 |   2.909    4.070 |   3.853    5.164 |   0.090    0.324
+ t |  -2.562   -3.656 |  -2.865   -3.990 |  -3.456   -4.618 |   0.058    0.362
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .         .a         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   2.284   t =  -2.910
+oil_g         long-run =   0.1122   OLS se =  0.0937   HAC:   0.1122 (se  0.0770)
+food_g        long-run =  -0.2304   OLS se =  0.2537   HAC:  -0.2304 (se  0.2327)
+dep_mwk       long-run =   0.4091   OLS se =  0.1070   HAC:   0.4091 (se  0.1085)
+fed_funds     long-run =   1.6313   OLS se =  1.0341   HAC:   1.6313 (se  1.0198)
+
+----------------------------------------------------------------------------------------------------
+Malawi  |  Longer inflation lags (up to 13)
+----------------------------------------------------------------------------------------------------
+
+ARDL(5,1,0,1,0) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        F(11, 175)    = 786.76
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9802
+                                                        Adj R-squared = 0.9789
+Log likelihood = -303.53605                             Root MSE      = 1.2680
+
+------------------------------------------------------------------------------
+     inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_mwi |
+         L1. |   1.153623   .0708927    16.27   0.000     1.013708    1.293537
+         L2. |  -.0985126   .1082086    -0.91   0.364    -.3120744    .1150492
+         L3. |   .0034456   .1086711     0.03   0.975     -.211029    .2179202
+         L4. |  -.2317615   .1103765    -2.10   0.037    -.4496018   -.0139211
+         L5. |   .1198106   .0684357     1.75   0.082    -.0152548    .2548761
+             |
+       oil_g |
+         --. |   .0189761   .0083993     2.26   0.025     .0023991     .035553
+         L1. |  -.0150995   .0076794    -1.97   0.051    -.0302556    .0000566
+             |
+      food_g |  -.0096591    .014291    -0.68   0.500    -.0378639    .0185458
+             |
+     dep_mwk |
+         --. |   .1006621   .0146367     6.88   0.000     .0717749    .1295493
+         L1. |  -.0804904   .0153925    -5.23   0.000    -.1108692   -.0501116
+             |
+   fed_funds |   .0920271   .0681207     1.35   0.178    -.0424167    .2264709
+       _cons |   .6255946   .2758731     2.27   0.025     .0811281    1.170061
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         17.272              12                   0.1396
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(11) =  39.59
+Prob > chi2 = 0.0000
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_mwi
+
+H0: Model has no omitted variables
+
+F(3, 172) =   6.86
+ Prob > F = 0.0002
+Jarque-Bera =  152.344  (p = 0.0000)
+
+Cumulative sum test for parameter stability
+
+Sample: 2011m2 thru 2026m8                 Number of obs = 187
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       1.0173       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(5,1,0,1,0) regression
+
+Sample:  2011m2 thru  2026m8                            Number of obs =    187
+                                                        R-squared     = 0.3643
+                                                        Adj R-squared = 0.3244
+Log likelihood = -303.53605                             Root MSE      = 1.2680
+
+------------------------------------------------------------------------------
+   D.inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_mwi |
+         L1. |  -.0533953   .0192555    -2.77   0.006    -.0913982   -.0153924
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .0726012   .0909545     0.80   0.426    -.1069077      .25211
+      food_g |  -.1808977   .2636103    -0.69   0.493    -.7011622    .3393669
+     dep_mwk |   .3777814   .1086355     3.48   0.001      .163377    .5921857
+   fed_funds |   1.723506   1.018632     1.69   0.092    -.2868785    3.733891
+-------------+----------------------------------------------------------------
+SR           |
+     inf_mwi |
+         LD. |   .2070178     .06719     3.08   0.002     .0744108    .3396249
+        L2D. |   .1085052   .0690091     1.57   0.118     -.027692    .2447025
+        L3D. |   .1119508   .0696241     1.61   0.110    -.0254601    .2493618
+        L4D. |  -.1198106   .0684357    -1.75   0.082    -.2548761    .0152548
+             |
+       oil_g |
+         D1. |   .0150995   .0076794     1.97   0.051    -.0000566    .0302556
+             |
+     dep_mwk |
+         D1. |   .0804904   .0153925     5.23   0.000     .0501116    .1108692
+             |
+       _cons |   .6255946   .2758731     2.27   0.025     .0811281    1.170061
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     2.078
+Case 3                                                           t =    -2.773
+
+Finite sample (4 variables, 187 observations, 6 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.462    3.558 |   2.895    4.077 |   3.840    5.181 |   0.178    0.497
+ t |  -2.552   -3.639 |  -2.857   -3.976 |  -3.450   -4.610 |   0.061    0.363
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .a         .a         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   2.071   t =  -2.844
+oil_g         long-run =   0.0726   OLS se =  0.0910   HAC:   0.0726 (se  0.0712)
+food_g        long-run =  -0.1809   OLS se =  0.2636   HAC:  -0.1809 (se  0.2418)
+dep_mwk       long-run =   0.3778   OLS se =  0.1086   HAC:   0.3778 (se  0.0935)
+fed_funds     long-run =   1.7235   OLS se =  1.0186   HAC:   1.7235 (se  0.9660)
+
+----------------------------------------------------------------------------------------------------
+Malawi  |  Pre-COVID sample (2010-2019)
+----------------------------------------------------------------------------------------------------
+
+ARDL(5,0,6,0,2) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        F(17, 96)     = 307.27
+                                                        Prob > F      = 0.0000
+                                                        R-squared     = 0.9820
+                                                        Adj R-squared = 0.9788
+Log likelihood = -169.92446                             Root MSE      = 1.1706
+
+------------------------------------------------------------------------------
+     inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_mwi |
+         L1. |   .9627821   .0942851    10.21   0.000     .7756276    1.149937
+         L2. |   .0038633   .1317027     0.03   0.977    -.2575645    .2652912
+         L3. |   .0180774    .132021     0.14   0.891    -.2439822     .280137
+         L4. |  -.2726348   .1315718    -2.07   0.041    -.5338027   -.0114668
+         L5. |   .1177905   .0863727     1.36   0.176    -.0536579     .289239
+             |
+       oil_g |   .0291454   .0080079     3.64   0.000     .0132499    .0450409
+             |
+      food_g |
+         --. |  -.1025132    .036702    -2.79   0.006     -.175366   -.0296604
+         L1. |   .0176918   .0542674     0.33   0.745    -.0900281    .1254117
+         L2. |   .0663781   .0550908     1.20   0.231    -.0429763    .1757325
+         L3. |  -.0985517   .0555897    -1.77   0.079    -.2088964    .0117929
+         L4. |   .0321929   .0557754     0.58   0.565    -.0785205    .1429062
+         L5. |   .0113186   .0555305     0.20   0.839    -.0989086    .1215457
+         L6. |  -.0625651    .035793    -1.75   0.084    -.1336136    .0084834
+             |
+     dep_mwk |   .0426279   .0085795     4.97   0.000     .0255977    .0596581
+             |
+   fed_funds |
+         --. |   -.467426   2.023275    -0.23   0.818    -4.483594    3.548742
+         L1. |  -3.830848   3.256367    -1.18   0.242    -10.29469     2.63299
+         L2. |    3.56688   1.941911     1.84   0.069    -.2877817    7.421542
+             |
+       _cons |   2.795483   .4786947     5.84   0.000     1.845281    3.745684
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |          6.857              12                   0.8669
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(17) =  27.89
+Prob > chi2 = 0.0462
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_mwi
+
+H0: Model has no omitted variables
+
+F(3, 93) =   0.85
+Prob > F = 0.4699
+Jarque-Bera =  135.518  (p = 0.0000)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2019m12                Number of obs = 114
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.9071       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(5,0,6,0,2) regression
+
+Sample:  2010m7 thru 2019m12                            Number of obs =    114
+                                                        R-squared     = 0.5228
+                                                        Adj R-squared = 0.4383
+Log likelihood = -169.92446                             Root MSE      = 1.1706
+
+------------------------------------------------------------------------------
+   D.inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_mwi |
+         L1. |  -.1701214     .02498    -6.81   0.000    -.2197063   -.1205365
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |   .1713212   .0497993     3.44   0.001     .0724703    .2701721
+      food_g |  -.7997152   .1527429    -5.24   0.000    -1.102907    -.496523
+     dep_mwk |   .2505733   .0438982     5.71   0.000     .1634361    .3377104
+   fed_funds |  -4.299248   1.143421    -3.76   0.000    -6.568921   -2.029576
+-------------+----------------------------------------------------------------
+SR           |
+     inf_mwi |
+         LD. |   .1329035   .0855709     1.55   0.124    -.0369533    .3027603
+        L2D. |   .1367668   .0862817     1.59   0.116     -.034501    .3080347
+        L3D. |   .1548442    .084244     1.84   0.069    -.0123788    .3220673
+        L4D. |  -.1177905   .0863727    -1.36   0.176     -.289239    .0536579
+             |
+      food_g |
+         D1. |   .0335354   .0385769     0.87   0.387    -.0430391      .11011
+         LD. |   .0512273   .0378785     1.35   0.179     -.023961    .1264155
+        L2D. |   .1176054   .0375851     3.13   0.002     .0429995    .1922113
+        L3D. |   .0190537   .0367003     0.52   0.605    -.0537959    .0919033
+        L4D. |   .0512465   .0363386     1.41   0.162     -.020885     .123378
+        L5D. |   .0625651    .035793     1.75   0.084    -.0084834    .1336136
+             |
+   fed_funds |
+         D1. |    .263968   1.992884     0.13   0.895    -3.691876    4.219812
+         LD. |   -3.56688   1.941911    -1.84   0.069    -7.421542    .2877817
+             |
+       _cons |   2.795483   .4786947     5.84   0.000     1.845281    3.745684
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =    11.430
+Case 3                                                           t =    -6.810
+
+Finite sample (4 variables, 114 observations, 12 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.443    3.610 |   2.889    4.163 |   3.878    5.362 |   0.000    0.000
+ t |  -2.516   -3.595 |  -2.833   -3.950 |  -3.452   -4.625 |   0.000    0.000
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |        .r         .r         .r 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   6.529   t =  -5.259
+oil_g         long-run =   0.1713   OLS se =  0.0498   HAC:   0.1713 (se  0.0469)
+food_g        long-run =  -0.7997   OLS se =  0.1527   HAC:  -0.7997 (se  0.1354)
+dep_mwk       long-run =   0.2506   OLS se =  0.0439   HAC:   0.2506 (se  0.0304)
+fed_funds     long-run =  -4.2992   OLS se =  1.1434   HAC:  -4.2992 (se  0.8403)
+
+----------------------------------------------------------------------------------------------------
+Malawi  |  Impulse dummies (2013m1 2014m1 2023m11)
+----------------------------------------------------------------------------------------------------
+
+ARDL(3,1,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                           Number of obs =     194
+                                                       F(12, 181)    = 1087.48
+                                                       Prob > F      =  0.0000
+                                                       R-squared     =  0.9863
+                                                       Adj R-squared =  0.9854
+Log likelihood = -282.31156                            Root MSE      =  1.0735
+
+------------------------------------------------------------------------------
+     inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     inf_mwi |
+         L1. |   1.196975   .0598254    20.01   0.000      1.07893     1.31502
+         L2. |  -.0863876   .0911226    -0.95   0.344    -.2661869    .0934116
+         L3. |  -.1612454   .0565514    -2.85   0.005    -.2728301   -.0496607
+             |
+       oil_g |
+         --. |   .0203034   .0070387     2.88   0.004     .0064149     .034192
+         L1. |  -.0159456   .0064556    -2.47   0.014    -.0286836   -.0032076
+             |
+      food_g |  -.0117988   .0116883    -1.01   0.314    -.0348617    .0112641
+             |
+     dep_mwk |
+         --. |   .0832589   .0127355     6.54   0.000     .0581297     .108388
+         L1. |  -.0635748   .0133233    -4.77   0.000    -.0898637   -.0372859
+             |
+   fed_funds |   .0645577   .0583428     1.11   0.270    -.0505618    .1796772
+     d2013m1 |  -4.522405     1.1118    -4.07   0.000    -6.716161   -2.328649
+     d2014m1 |   6.509636   1.086298     5.99   0.000       4.3662    8.653072
+    d2023m11 |   4.623037   1.151303     4.02   0.000     2.351335    6.894739
+       _cons |   .5737565   .2268107     2.53   0.012     .1262234     1.02129
+------------------------------------------------------------------------------
+
+Breusch–Godfrey LM test for autocorrelation
+---------------------------------------------------------------------------
+    lags(p)  |          chi2               df                 Prob > chi2
+-------------+-------------------------------------------------------------
+      12     |         20.260              12                   0.0623
+---------------------------------------------------------------------------
+                        H0: no serial correlation
+
+Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+Variables: All independent variables
+
+H0: Constant variance
+
+   chi2(12) =  38.03
+Prob > chi2 = 0.0002
+
+Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of inf_mwi
+
+H0: Model has no omitted variables
+
+F(3, 178) =   4.10
+ Prob > F = 0.0077
+Jarque-Bera =   14.125  (p = 0.0009)
+
+Cumulative sum test for parameter stability
+
+Sample: 2010m7 thru 2026m8                 Number of obs = 194
+H0: No structural break
+
+                   Test      -------- Critical value ---------
+      Type    statistic           1%           5%          10%
+--------------------------------------------------------------
+ Recursive       0.1481       1.1430       0.9479       0.8499
+--------------------------------------------------------------
+
+ARDL(3,1,0,1,0) regression
+
+Sample:  2010m7 thru  2026m8                            Number of obs =    194
+                                                        R-squared     = 0.5293
+                                                        Adj R-squared = 0.4981
+Log likelihood = -282.31156                             Root MSE      = 1.0735
+
+------------------------------------------------------------------------------
+   D.inf_mwi | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ADJ          |
+     inf_mwi |
+         L1. |   -.050658   .0160161    -3.16   0.002    -.0822604   -.0190557
+-------------+----------------------------------------------------------------
+LR           |
+       oil_g |    .086025   .0806029     1.07   0.287    -.0730172    .2450671
+      food_g |  -.2329112   .2257982    -1.03   0.304    -.6784465    .2126241
+     dep_mwk |   .3885678   .0960511     4.05   0.000     .1990439    .5780917
+   fed_funds |   1.274382   .9619945     1.32   0.187    -.6237841    3.172548
+-------------+----------------------------------------------------------------
+SR           |
+     inf_mwi |
+         LD. |    .247633   .0569289     4.35   0.000     .1353034    .3599626
+        L2D. |   .1612454   .0565514     2.85   0.005     .0496607    .2728301
+             |
+       oil_g |
+         D1. |   .0159456   .0064556     2.47   0.014     .0032076    .0286836
+             |
+     dep_mwk |
+         D1. |   .0635748   .0133233     4.77   0.000     .0372859    .0898637
+             |
+     d2013m1 |  -4.522405     1.1118    -4.07   0.000    -6.716161   -2.328649
+     d2014m1 |   6.509636   1.086298     5.99   0.000       4.3662    8.653072
+    d2023m11 |   4.623037   1.151303     4.02   0.000     2.351335    6.894739
+       _cons |   .5737565   .2268107     2.53   0.012     .1262234     1.02129
+------------------------------------------------------------------------------
+
+Pesaran, Shin, and Smith (2001) bounds test
+
+H0: no level relationship                                        F =     2.896
+Case 3                                                           t =    -3.163
+
+Finite sample (4 variables, 194 observations, 7 short-run coefficients)
+
+Kripfganz and Schneider (2020) critical values and approximate p-values
+
+   | 10%              | 5%               | 1%               | p-value         
+   |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1) |    I(0)     I(1)
+---+------------------+------------------+------------------+-----------------
+ F |   2.457    3.556 |   2.890    4.074 |   3.832    5.176 |   0.050    0.222
+ t |  -2.550   -3.636 |  -2.855   -3.972 |  -3.448   -4.606 |   0.023    0.220
+
+do not reject H0 if
+    either F or t are closer to zero than critical values for I(0) variables
+      (if either p-value  > desired level for I(0) variables)
+reject H0 if
+    both F and t are more extreme than critical values for I(1) variables
+      (if both   p-values < desired level for I(1) variables)
+
+decision: no rejection (.a), inconclusive (.), or rejection (.r) at levels:
+
+             |       10%         5%         1% 
+-------------+---------------------------------
+    decision |         .          .         .a 
+Bounds test (unrestricted ECM, x(t-1) form):  F =   2.958   t =  -3.298
+oil_g         long-run =   0.0860   OLS se =  0.0806   HAC:   0.0860 (se  0.0686)
+food_g        long-run =  -0.2329   OLS se =  0.2258   HAC:  -0.2329 (se  0.2110)
+dep_mwk       long-run =   0.3886   OLS se =  0.0961   HAC:   0.3886 (se  0.1012)
+fed_funds     long-run =   1.2744   OLS se =  0.9620   HAC:   1.2744 (se  1.1379)
+
+. postclose hmod
+
+. postclose hlr
+
+. 
+. *--- Export
+. use "$ROOT/stata/output/ardl_models.dta", clear
+
+. di as txt _n "{hline 100}" _n "SUMMARY OF ARDL MODELS" _n "{hline 100}"
+
+----------------------------------------------------------------------------------------------------
+SUMMARY OF ARDL MODELS
+----------------------------------------------------------------------------------------------------
+
+. list country spec order nobs bounds_F F_pss pF_I1 t_pss pt_I1 ect, sepby(country) abbreviate(10) noobs
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  | South Africa |                                Baseline |   ARDL(5,6,0,6,1) |  194 | 3.6722379 | 3.5380876 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .10273474        |        -3.3171342        |        .16197807         |        -.10013617         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  | South Africa |            Plus policy rate (SARB repo) | ARDL(1,3,0,2,1,0) |  194 | 3.8185413 | 3.2519556 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .12273817        |        -3.5222835        |        .17672063         |        -.10507451         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  | South Africa |                       BIC lag selection |   ARDL(1,3,0,2,1) |  194 | 4.0469991 | 3.8592264 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .06698175        |        -3.6612976        |        .09600208         |        -.09804278         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  | South Africa |        Longer inflation lags (up to 13) |  ARDL(13,3,0,2,2) |  187 | 3.6343528 | 3.6978923 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |         .0840441        |        -3.2341593        |        .18096451         |        -.09077269         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  | South Africa |            Pre-COVID sample (2010-2019) |   ARDL(1,3,0,4,0) |  114 | 3.3878919 | 3.6010529 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .10028431        |          -3.95986        |          .051677         |         -.1811275         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |      Namibia |                                Baseline |   ARDL(3,2,0,3,0) |  194 | 3.2800954 | 3.5935231 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .09524187        |        -3.0976943        |        .24144084         |         -.0778313         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |      Namibia |            Plus policy rate (SARB repo) | ARDL(3,2,0,4,1,0) |  194 | 3.8745424 | 4.3744952 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .02192215        |        -4.2501396        |        .04318178         |        -.12921792         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |      Namibia |                       BIC lag selection |   ARDL(1,2,0,0,0) |  194 | 7.6653686 | 7.8849139 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .00011468        |        -3.7797832        |        .07833559         |         -.0846151         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |      Namibia |        Longer inflation lags (up to 13) |  ARDL(13,2,0,0,0) |  187 | 5.1145242 | 5.2170687 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |         .0097471        |         -3.073414        |        .23691025         |        -.08323137         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |      Namibia |            Pre-COVID sample (2010-2019) |   ARDL(3,2,6,0,2) |  114 | 5.6921978 | 5.9164247 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .00461254        |        -3.4180253        |        .13583249         |        -.10759328         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |       Malawi |                                Baseline |   ARDL(5,1,0,1,0) |  194 |   2.05458 | 2.0667803 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .50208014        |        -2.7459759        |        .37412553         |        -.05121084         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |       Malawi |                       BIC lag selection |   ARDL(2,0,0,1,0) |  194 | 2.2842841 | 2.5450711 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .32356215        |        -2.8007644        |         .3615573         |        -.05289287         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |       Malawi |        Longer inflation lags (up to 13) |   ARDL(5,1,0,1,0) |  187 | 2.0711375 | 2.0784972 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .49715792        |        -2.7729865        |         .3626575         |        -.05339529         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |       Malawi |            Pre-COVID sample (2010-2019) |   ARDL(5,0,6,0,2) |  114 | 6.5288212 | 11.430401 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |                0        |        -6.8103037        |                0         |        -.17012137         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |      country |                                    spec |             order | nobs |  bounds_F |     F_pss |
+  |       Malawi | Impulse dummies (2013m1 2014m1 2023m11) |   ARDL(3,1,0,1,0) |  194 | 2.9584119 | 2.8962533 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |            pF_I1        |             t_pss        |            pt_I1         |               ect         |
+  |        .22207845        |        -3.1629359        |         .2201663         |        -.05065803         |
+  +-----------------------------------------------------------------------------------------------------------+
+
+. export delimited using "$ROOT/stata/output/stata_ardl_models.csv", replace
+file <project folder>/stata/output/stata_ardl_models.csv saved
+
+. export excel using "$ROOT/stata/output/stata_results.xlsx", sheet("ARDL models", replace) firstrow(variables)
+file <project folder>/stata/output/stata_results.xlsx saved
+
+. 
+. use "$ROOT/stata/output/ardl_longrun.dta", clear
+
+. di as txt _n "{hline 100}" _n "LONG-RUN EFFECTS" _n "{hline 100}"
+
+----------------------------------------------------------------------------------------------------
+LONG-RUN EFFECTS
+----------------------------------------------------------------------------------------------------
+
+. list country spec variable coef se_ols p_ols se_hac p_hac if spec == "Baseline", sepby(country) abbreviate(10) noobs
+
+  +--------------------------------------------------------------------------------------------------+
+  |      country       spec    variable         coef      se_ols       p_ols      se_hac       p_hac |
+  |--------------------------------------------------------------------------------------------------|
+  | South Africa   Baseline       oil_g    .03884142   .01279486   .00239974   .01440094   .00699367 |
+  | South Africa   Baseline      food_g    .00355309     .033334    .9151138    .0357057     .920733 |
+  | South Africa   Baseline     dep_zar    .13069119   .03349085   .00009528   .03230444   .00005219 |
+  | South Africa   Baseline   fed_funds   -.15504279   .12785617   .22526962   .12179813   .20303619 |
+  |--------------------------------------------------------------------------------------------------|
+  |      Namibia   Baseline       oil_g    .05219206   .01965023   .00790611   .01779529   .00335797 |
+  |      Namibia   Baseline      food_g    .05342613   .06774654    .4303354    .0600852   .37391021 |
+  |      Namibia   Baseline     dep_nad    .18237783   .05883127   .00193511   .05131444   .00037924 |
+  |      Namibia   Baseline   fed_funds    .07323525   .22858366   .74867491   .19188156   .70270685 |
+  |--------------------------------------------------------------------------------------------------|
+  |       Malawi   Baseline       oil_g    .08425616   .09203615   .35994597   .07378701   .25350255 |
+  |       Malawi   Baseline      food_g   -.22272011   .25725817   .38662973   .22977765   .33240284 |
+  |       Malawi   Baseline     dep_mwk    .38513485   .11179277   .00057089   .09751762   .00007835 |
+  |       Malawi   Baseline   fed_funds    1.7324089   1.0420987   .09642796   1.0017427   .08373841 |
+  +--------------------------------------------------------------------------------------------------+
+
+. export delimited using "$ROOT/stata/output/stata_longrun.csv", replace
+(file <project folder>/stata/output/stata_longrun.csv not found)
+file <project folder>/stata/output/stata_longrun.csv saved
+
+. export excel using "$ROOT/stata/output/stata_results.xlsx", sheet("Long-run effects", replace) firstrow(variables)
+file <project folder>/stata/output/stata_results.xlsx saved
+
+. 
+end of do-file
+
+. 
+. di as res _n "All Stata stages finished. Results are in stata/output/."
+
+All Stata stages finished. Results are in stata/output/.
+
+. log close
+      name:  <unnamed>
+       log:  <project folder>/stata/output/stata_results.log
+  log type:  text
+ closed on:  30 Nov 2026, 11:21:53
+------------------------------------------------------------------------------------------------------------------------
