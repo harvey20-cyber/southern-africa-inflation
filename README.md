@@ -42,7 +42,7 @@ stata/00_master.do               Stata 17: descriptives, ADF/PP, ARDL (ardl from
 stata/output/                    Stata log, results workbook and CSVs
 R/00_run_all.R                   R: rebuilds the panel from raw data, EDA charts, ARIMA/ETS forecasting
 R/output/                        R results, figures, forecasts
-tableau/Southern_Africa_Inflation.twbx   Tableau dashboard (packaged with its data; 07_tableau_workbook.py regenerates the .twb)
+tableau/Southern Africa Inflation - Harvey Varela.twbx   Tableau dashboard (packaged with its data; 07_tableau_workbook.py regenerates the .twb)
 output/                          Python result tables (CSV/JSON)
 ```
 
@@ -53,7 +53,7 @@ output/                          Python result tables (CSV/JSON)
 | Python | Run `python code/01_build_data.py`, then the numbered scripts after it in order (needs pandas, numpy and scipy). |
 | Stata 17 | From the project folder, run `do stata/00_master.do`. It installs `ardl` from SSC. |
 | R | In RStudio, set the working directory to the project folder, then run `source("R/00_run_all.R")`. It installs readr, dplyr, tidyr, ggplot2 and forecast. |
-| Tableau | Open `tableau/Southern_Africa_Inflation.twbx`. Tableau Desktop Public Edition works. |
+| Tableau | Open `tableau/Southern Africa Inflation - Harvey Varela.twbx`. Tableau Desktop Public Edition works. |
 
 ## Replication across tools
 
