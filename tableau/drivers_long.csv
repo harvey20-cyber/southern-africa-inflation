@@ -1,0 +1,1201 @@
+date,driver,value
+2010-01-01,Brent crude (US$ a barrel),76.6
+2010-02-01,Brent crude (US$ a barrel),73.9
+2010-03-01,Brent crude (US$ a barrel),79.52
+2010-04-01,Brent crude (US$ a barrel),85.16
+2010-05-01,Brent crude (US$ a barrel),76.13
+2010-06-01,Brent crude (US$ a barrel),75.25
+2010-07-01,Brent crude (US$ a barrel),75.19
+2010-08-01,Brent crude (US$ a barrel),76.89
+2010-09-01,Brent crude (US$ a barrel),77.94
+2010-10-01,Brent crude (US$ a barrel),83.34
+2010-11-01,Brent crude (US$ a barrel),85.8
+2010-12-01,Brent crude (US$ a barrel),91.96
+2011-01-01,Brent crude (US$ a barrel),96.95
+2011-02-01,Brent crude (US$ a barrel),104.24
+2011-03-01,Brent crude (US$ a barrel),114.92
+2011-04-01,Brent crude (US$ a barrel),123.33
+2011-05-01,Brent crude (US$ a barrel),114.93
+2011-06-01,Brent crude (US$ a barrel),114.37
+2011-07-01,Brent crude (US$ a barrel),117.48
+2011-08-01,Brent crude (US$ a barrel),110.35
+2011-09-01,Brent crude (US$ a barrel),111.96
+2011-10-01,Brent crude (US$ a barrel),110.43
+2011-11-01,Brent crude (US$ a barrel),111.16
+2011-12-01,Brent crude (US$ a barrel),108.35
+2012-01-01,Brent crude (US$ a barrel),111.42
+2012-02-01,Brent crude (US$ a barrel),119.17
+2012-03-01,Brent crude (US$ a barrel),124.7
+2012-04-01,Brent crude (US$ a barrel),120.47
+2012-05-01,Brent crude (US$ a barrel),110.82
+2012-06-01,Brent crude (US$ a barrel),95.89
+2012-07-01,Brent crude (US$ a barrel),102.98
+2012-08-01,Brent crude (US$ a barrel),113.78
+2012-09-01,Brent crude (US$ a barrel),113.64
+2012-10-01,Brent crude (US$ a barrel),111.79
+2012-11-01,Brent crude (US$ a barrel),109.91
+2012-12-01,Brent crude (US$ a barrel),109.57
+2013-01-01,Brent crude (US$ a barrel),112.53
+2013-02-01,Brent crude (US$ a barrel),116.49
+2013-03-01,Brent crude (US$ a barrel),109.59
+2013-04-01,Brent crude (US$ a barrel),102.96
+2013-05-01,Brent crude (US$ a barrel),102.98
+2013-06-01,Brent crude (US$ a barrel),103.36
+2013-07-01,Brent crude (US$ a barrel),107.78
+2013-08-01,Brent crude (US$ a barrel),111.06
+2013-09-01,Brent crude (US$ a barrel),111.96
+2013-10-01,Brent crude (US$ a barrel),109.62
+2013-11-01,Brent crude (US$ a barrel),108.15
+2013-12-01,Brent crude (US$ a barrel),111.07
+2014-01-01,Brent crude (US$ a barrel),107.93
+2014-02-01,Brent crude (US$ a barrel),108.84
+2014-03-01,Brent crude (US$ a barrel),107.87
+2014-04-01,Brent crude (US$ a barrel),108.0
+2014-05-01,Brent crude (US$ a barrel),109.83
+2014-06-01,Brent crude (US$ a barrel),112.24
+2014-07-01,Brent crude (US$ a barrel),107.46
+2014-08-01,Brent crude (US$ a barrel),102.4
+2014-09-01,Brent crude (US$ a barrel),97.85
+2014-10-01,Brent crude (US$ a barrel),87.58
+2014-11-01,Brent crude (US$ a barrel),79.23
+2014-12-01,Brent crude (US$ a barrel),62.9
+2015-01-01,Brent crude (US$ a barrel),48.93
+2015-02-01,Brent crude (US$ a barrel),58.25
+2015-03-01,Brent crude (US$ a barrel),56.52
+2015-04-01,Brent crude (US$ a barrel),59.83
+2015-05-01,Brent crude (US$ a barrel),65.19
+2015-06-01,Brent crude (US$ a barrel),62.62
+2015-07-01,Brent crude (US$ a barrel),56.83
+2015-08-01,Brent crude (US$ a barrel),47.53
+2015-09-01,Brent crude (US$ a barrel),48.03
+2015-10-01,Brent crude (US$ a barrel),48.91
+2015-11-01,Brent crude (US$ a barrel),45.1
+2015-12-01,Brent crude (US$ a barrel),38.53
+2016-01-01,Brent crude (US$ a barrel),32.05
+2016-02-01,Brent crude (US$ a barrel),33.76
+2016-03-01,Brent crude (US$ a barrel),39.79
+2016-04-01,Brent crude (US$ a barrel),43.33
+2016-05-01,Brent crude (US$ a barrel),47.74
+2016-06-01,Brent crude (US$ a barrel),49.88
+2016-07-01,Brent crude (US$ a barrel),46.6
+2016-08-01,Brent crude (US$ a barrel),47.05
+2016-09-01,Brent crude (US$ a barrel),47.38
+2016-10-01,Brent crude (US$ a barrel),51.41
+2016-11-01,Brent crude (US$ a barrel),46.94
+2016-12-01,Brent crude (US$ a barrel),55.02
+2017-01-01,Brent crude (US$ a barrel),55.71
+2017-02-01,Brent crude (US$ a barrel),56.1
+2017-03-01,Brent crude (US$ a barrel),52.66
+2017-04-01,Brent crude (US$ a barrel),53.98
+2017-05-01,Brent crude (US$ a barrel),51.37
+2017-06-01,Brent crude (US$ a barrel),47.65
+2017-07-01,Brent crude (US$ a barrel),49.25
+2017-08-01,Brent crude (US$ a barrel),51.93
+2017-09-01,Brent crude (US$ a barrel),55.56
+2017-10-01,Brent crude (US$ a barrel),57.54
+2017-11-01,Brent crude (US$ a barrel),62.84
+2017-12-01,Brent crude (US$ a barrel),64.06
+2018-01-01,Brent crude (US$ a barrel),68.89
+2018-02-01,Brent crude (US$ a barrel),65.7
+2018-03-01,Brent crude (US$ a barrel),66.89
+2018-04-01,Brent crude (US$ a barrel),71.93
+2018-05-01,Brent crude (US$ a barrel),76.93
+2018-06-01,Brent crude (US$ a barrel),75.8
+2018-07-01,Brent crude (US$ a barrel),75.23
+2018-08-01,Brent crude (US$ a barrel),73.85
+2018-09-01,Brent crude (US$ a barrel),79.16
+2018-10-01,Brent crude (US$ a barrel),80.78
+2018-11-01,Brent crude (US$ a barrel),66.23
+2018-12-01,Brent crude (US$ a barrel),57.95
+2019-01-01,Brent crude (US$ a barrel),59.94
+2019-02-01,Brent crude (US$ a barrel),64.38
+2019-03-01,Brent crude (US$ a barrel),66.94
+2019-04-01,Brent crude (US$ a barrel),71.48
+2019-05-01,Brent crude (US$ a barrel),70.39
+2019-06-01,Brent crude (US$ a barrel),63.21
+2019-07-01,Brent crude (US$ a barrel),64.32
+2019-08-01,Brent crude (US$ a barrel),59.62
+2019-09-01,Brent crude (US$ a barrel),62.43
+2019-10-01,Brent crude (US$ a barrel),59.63
+2019-11-01,Brent crude (US$ a barrel),62.69
+2019-12-01,Brent crude (US$ a barrel),65.35
+2020-01-01,Brent crude (US$ a barrel),63.9
+2020-02-01,Brent crude (US$ a barrel),55.69
+2020-03-01,Brent crude (US$ a barrel),33.95
+2020-04-01,Brent crude (US$ a barrel),26.85
+2020-05-01,Brent crude (US$ a barrel),32.42
+2020-06-01,Brent crude (US$ a barrel),40.86
+2020-07-01,Brent crude (US$ a barrel),43.3
+2020-08-01,Brent crude (US$ a barrel),45.08
+2020-09-01,Brent crude (US$ a barrel),41.93
+2020-10-01,Brent crude (US$ a barrel),41.61
+2020-11-01,Brent crude (US$ a barrel),44.05
+2020-12-01,Brent crude (US$ a barrel),50.38
+2021-01-01,Brent crude (US$ a barrel),55.22
+2021-02-01,Brent crude (US$ a barrel),62.36
+2021-03-01,Brent crude (US$ a barrel),65.8
+2021-04-01,Brent crude (US$ a barrel),65.53
+2021-05-01,Brent crude (US$ a barrel),68.38
+2021-06-01,Brent crude (US$ a barrel),73.51
+2021-07-01,Brent crude (US$ a barrel),74.4
+2021-08-01,Brent crude (US$ a barrel),70.59
+2021-09-01,Brent crude (US$ a barrel),74.75
+2021-10-01,Brent crude (US$ a barrel),83.87
+2021-11-01,Brent crude (US$ a barrel),80.89
+2021-12-01,Brent crude (US$ a barrel),74.68
+2022-01-01,Brent crude (US$ a barrel),85.62
+2022-02-01,Brent crude (US$ a barrel),94.27
+2022-03-01,Brent crude (US$ a barrel),112.44
+2022-04-01,Brent crude (US$ a barrel),106.16
+2022-05-01,Brent crude (US$ a barrel),112.11
+2022-06-01,Brent crude (US$ a barrel),117.69
+2022-07-01,Brent crude (US$ a barrel),105.25
+2022-08-01,Brent crude (US$ a barrel),97.64
+2022-09-01,Brent crude (US$ a barrel),90.61
+2022-10-01,Brent crude (US$ a barrel),93.72
+2022-11-01,Brent crude (US$ a barrel),90.94
+2022-12-01,Brent crude (US$ a barrel),81.5
+2023-01-01,Brent crude (US$ a barrel),84.08
+2023-02-01,Brent crude (US$ a barrel),83.63
+2023-03-01,Brent crude (US$ a barrel),79.26
+2023-04-01,Brent crude (US$ a barrel),83.54
+2023-05-01,Brent crude (US$ a barrel),75.75
+2023-06-01,Brent crude (US$ a barrel),74.97
+2023-07-01,Brent crude (US$ a barrel),80.11
+2023-08-01,Brent crude (US$ a barrel),85.17
+2023-09-01,Brent crude (US$ a barrel),92.67
+2023-10-01,Brent crude (US$ a barrel),88.95
+2023-11-01,Brent crude (US$ a barrel),82.19
+2023-12-01,Brent crude (US$ a barrel),77.54
+2024-01-01,Brent crude (US$ a barrel),79.11
+2024-02-01,Brent crude (US$ a barrel),81.8
+2024-03-01,Brent crude (US$ a barrel),84.96
+2024-04-01,Brent crude (US$ a barrel),88.97
+2024-05-01,Brent crude (US$ a barrel),83.05
+2024-06-01,Brent crude (US$ a barrel),82.92
+2024-07-01,Brent crude (US$ a barrel),84.05
+2024-08-01,Brent crude (US$ a barrel),79.02
+2024-09-01,Brent crude (US$ a barrel),73.06
+2024-10-01,Brent crude (US$ a barrel),75.27
+2024-11-01,Brent crude (US$ a barrel),73.51
+2024-12-01,Brent crude (US$ a barrel),73.23
+2025-01-01,Brent crude (US$ a barrel),78.19
+2025-02-01,Brent crude (US$ a barrel),75.19
+2025-03-01,Brent crude (US$ a barrel),71.74
+2025-04-01,Brent crude (US$ a barrel),66.93
+2025-05-01,Brent crude (US$ a barrel),64.09
+2025-06-01,Brent crude (US$ a barrel),69.85
+2025-07-01,Brent crude (US$ a barrel),69.56
+2025-08-01,Brent crude (US$ a barrel),67.24
+2025-09-01,Brent crude (US$ a barrel),67.61
+2025-10-01,Brent crude (US$ a barrel),63.98
+2025-11-01,Brent crude (US$ a barrel),63.69
+2025-12-01,Brent crude (US$ a barrel),61.81
+2026-01-01,Brent crude (US$ a barrel),64.59
+2026-02-01,Brent crude (US$ a barrel),69.41
+2026-03-01,Brent crude (US$ a barrel),99.41
+2026-04-01,Brent crude (US$ a barrel),102.81
+2026-05-01,Brent crude (US$ a barrel),103.84
+2026-06-01,Brent crude (US$ a barrel),84.49
+2026-07-01,Brent crude (US$ a barrel),83.73
+2026-08-01,Brent crude (US$ a barrel),88.07
+2010-01-01,Global food prices (IMF index),98.53
+2010-02-01,Global food prices (IMF index),98.4
+2010-03-01,Global food prices (IMF index),101.22
+2010-04-01,Global food prices (IMF index),103.83
+2010-05-01,Global food prices (IMF index),100.36
+2010-06-01,Global food prices (IMF index),96.37
+2010-07-01,Global food prices (IMF index),102.01
+2010-08-01,Global food prices (IMF index),104.49
+2010-09-01,Global food prices (IMF index),109.58
+2010-10-01,Global food prices (IMF index),113.46
+2010-11-01,Global food prices (IMF index),114.68
+2010-12-01,Global food prices (IMF index),121.86
+2011-01-01,Global food prices (IMF index),125.78
+2011-02-01,Global food prices (IMF index),129.5
+2011-03-01,Global food prices (IMF index),128.35
+2011-04-01,Global food prices (IMF index),132.69
+2011-05-01,Global food prices (IMF index),129.96
+2011-06-01,Global food prices (IMF index),127.85
+2011-07-01,Global food prices (IMF index),127.03
+2011-08-01,Global food prices (IMF index),126.51
+2011-09-01,Global food prices (IMF index),120.79
+2011-10-01,Global food prices (IMF index),118.08
+2011-11-01,Global food prices (IMF index),118.08
+2011-12-01,Global food prices (IMF index),115.17
+2012-01-01,Global food prices (IMF index),117.86
+2012-02-01,Global food prices (IMF index),120.58
+2012-03-01,Global food prices (IMF index),123.14
+2012-04-01,Global food prices (IMF index),122.21
+2012-05-01,Global food prices (IMF index),116.67
+2012-06-01,Global food prices (IMF index),116.69
+2012-07-01,Global food prices (IMF index),123.65
+2012-08-01,Global food prices (IMF index),124.83
+2012-09-01,Global food prices (IMF index),122.24
+2012-10-01,Global food prices (IMF index),121.48
+2012-11-01,Global food prices (IMF index),120.56
+2012-12-01,Global food prices (IMF index),120.65
+2013-01-01,Global food prices (IMF index),122.05
+2013-02-01,Global food prices (IMF index),121.44
+2013-03-01,Global food prices (IMF index),121.6
+2013-04-01,Global food prices (IMF index),124.01
+2013-05-01,Global food prices (IMF index),126.65
+2013-06-01,Global food prices (IMF index),124.53
+2013-07-01,Global food prices (IMF index),122.58
+2013-08-01,Global food prices (IMF index),119.25
+2013-09-01,Global food prices (IMF index),115.53
+2013-10-01,Global food prices (IMF index),114.84
+2013-11-01,Global food prices (IMF index),115.95
+2013-12-01,Global food prices (IMF index),117.15
+2014-01-01,Global food prices (IMF index),117.82
+2014-02-01,Global food prices (IMF index),120.98
+2014-03-01,Global food prices (IMF index),128.07
+2014-04-01,Global food prices (IMF index),130.62
+2014-05-01,Global food prices (IMF index),125.43
+2014-06-01,Global food prices (IMF index),122.51
+2014-07-01,Global food prices (IMF index),119.84
+2014-08-01,Global food prices (IMF index),114.24
+2014-09-01,Global food prices (IMF index),112.12
+2014-10-01,Global food prices (IMF index),111.33
+2014-11-01,Global food prices (IMF index),111.11
+2014-12-01,Global food prices (IMF index),109.24
+2015-01-01,Global food prices (IMF index),104.75
+2015-02-01,Global food prices (IMF index),101.52
+2015-03-01,Global food prices (IMF index),99.11
+2015-04-01,Global food prices (IMF index),100.86
+2015-05-01,Global food prices (IMF index),100.79
+2015-06-01,Global food prices (IMF index),100.15
+2015-07-01,Global food prices (IMF index),100.19
+2015-08-01,Global food prices (IMF index),97.01
+2015-09-01,Global food prices (IMF index),96.3
+2015-10-01,Global food prices (IMF index),96.8
+2015-11-01,Global food prices (IMF index),92.89
+2015-12-01,Global food prices (IMF index),92.22
+2016-01-01,Global food prices (IMF index),92.31
+2016-02-01,Global food prices (IMF index),93.53
+2016-03-01,Global food prices (IMF index),96.97
+2016-04-01,Global food prices (IMF index),100.06
+2016-05-01,Global food prices (IMF index),101.52
+2016-06-01,Global food prices (IMF index),103.54
+2016-07-01,Global food prices (IMF index),103.9
+2016-08-01,Global food prices (IMF index),102.1
+2016-09-01,Global food prices (IMF index),101.69
+2016-10-01,Global food prices (IMF index),100.73
+2016-11-01,Global food prices (IMF index),101.29
+2016-12-01,Global food prices (IMF index),102.35
+2017-01-01,Global food prices (IMF index),106.49
+2017-02-01,Global food prices (IMF index),107.07
+2017-03-01,Global food prices (IMF index),103.37
+2017-04-01,Global food prices (IMF index),102.76
+2017-05-01,Global food prices (IMF index),105.14
+2017-06-01,Global food prices (IMF index),104.51
+2017-07-01,Global food prices (IMF index),106.78
+2017-08-01,Global food prices (IMF index),102.07
+2017-09-01,Global food prices (IMF index),100.82
+2017-10-01,Global food prices (IMF index),101.63
+2017-11-01,Global food prices (IMF index),102.23
+2017-12-01,Global food prices (IMF index),102.29
+2018-01-01,Global food prices (IMF index),105.72
+2018-02-01,Global food prices (IMF index),105.94
+2018-03-01,Global food prices (IMF index),106.83
+2018-04-01,Global food prices (IMF index),106.72
+2018-05-01,Global food prices (IMF index),108.42
+2018-06-01,Global food prices (IMF index),104.07
+2018-07-01,Global food prices (IMF index),101.29
+2018-08-01,Global food prices (IMF index),97.4
+2018-09-01,Global food prices (IMF index),98.6
+2018-10-01,Global food prices (IMF index),100.45
+2018-11-01,Global food prices (IMF index),95.86
+2018-12-01,Global food prices (IMF index),98.67
+2019-01-01,Global food prices (IMF index),100.46
+2019-02-01,Global food prices (IMF index),98.82
+2019-03-01,Global food prices (IMF index),98.09
+2019-04-01,Global food prices (IMF index),101.55
+2019-05-01,Global food prices (IMF index),98.11
+2019-06-01,Global food prices (IMF index),100.17
+2019-07-01,Global food prices (IMF index),100.3
+2019-08-01,Global food prices (IMF index),98.22
+2019-09-01,Global food prices (IMF index),96.04
+2019-10-01,Global food prices (IMF index),96.31
+2019-11-01,Global food prices (IMF index),100.32
+2019-12-01,Global food prices (IMF index),104.0
+2020-01-01,Global food prices (IMF index),105.44
+2020-02-01,Global food prices (IMF index),101.17
+2020-03-01,Global food prices (IMF index),97.22
+2020-04-01,Global food prices (IMF index),92.95
+2020-05-01,Global food prices (IMF index),96.55
+2020-06-01,Global food prices (IMF index),99.74
+2020-07-01,Global food prices (IMF index),97.55
+2020-08-01,Global food prices (IMF index),98.59
+2020-09-01,Global food prices (IMF index),100.03
+2020-10-01,Global food prices (IMF index),105.24
+2020-11-01,Global food prices (IMF index),108.69
+2020-12-01,Global food prices (IMF index),109.86
+2021-01-01,Global food prices (IMF index),116.94
+2021-02-01,Global food prices (IMF index),119.74
+2021-03-01,Global food prices (IMF index),122.51
+2021-04-01,Global food prices (IMF index),130.0
+2021-05-01,Global food prices (IMF index),136.33
+2021-06-01,Global food prices (IMF index),128.97
+2021-07-01,Global food prices (IMF index),129.46
+2021-08-01,Global food prices (IMF index),131.93
+2021-09-01,Global food prices (IMF index),128.01
+2021-10-01,Global food prices (IMF index),129.48
+2021-11-01,Global food prices (IMF index),131.64
+2021-12-01,Global food prices (IMF index),135.35
+2022-01-01,Global food prices (IMF index),141.83
+2022-02-01,Global food prices (IMF index),148.67
+2022-03-01,Global food prices (IMF index),160.99
+2022-04-01,Global food prices (IMF index),165.83
+2022-05-01,Global food prices (IMF index),162.5
+2022-06-01,Global food prices (IMF index),156.15
+2022-07-01,Global food prices (IMF index),144.32
+2022-08-01,Global food prices (IMF index),140.3
+2022-09-01,Global food prices (IMF index),135.48
+2022-10-01,Global food prices (IMF index),138.27
+2022-11-01,Global food prices (IMF index),138.12
+2022-12-01,Global food prices (IMF index),136.38
+2023-01-01,Global food prices (IMF index),138.33
+2023-02-01,Global food prices (IMF index),142.7
+2023-03-01,Global food prices (IMF index),146.19
+2023-04-01,Global food prices (IMF index),146.1
+2023-05-01,Global food prices (IMF index),138.69
+2023-06-01,Global food prices (IMF index),136.03
+2023-07-01,Global food prices (IMF index),136.61
+2023-08-01,Global food prices (IMF index),131.32
+2023-09-01,Global food prices (IMF index),131.14
+2023-10-01,Global food prices (IMF index),132.42
+2023-11-01,Global food prices (IMF index),135.74
+2023-12-01,Global food prices (IMF index),133.88
+2024-01-01,Global food prices (IMF index),135.6
+2024-02-01,Global food prices (IMF index),134.39
+2024-03-01,Global food prices (IMF index),135.65
+2024-04-01,Global food prices (IMF index),137.86
+2024-05-01,Global food prices (IMF index),137.78
+2024-06-01,Global food prices (IMF index),130.3
+2024-07-01,Global food prices (IMF index),128.76
+2024-08-01,Global food prices (IMF index),128.27
+2024-09-01,Global food prices (IMF index),130.69
+2024-10-01,Global food prices (IMF index),132.74
+2024-11-01,Global food prices (IMF index),133.4
+2024-12-01,Global food prices (IMF index),132.2
+2025-01-01,Global food prices (IMF index),135.63
+2025-02-01,Global food prices (IMF index),132.02
+2025-03-01,Global food prices (IMF index),128.98
+2025-04-01,Global food prices (IMF index),129.21
+2025-05-01,Global food prices (IMF index),126.2
+2025-06-01,Global food prices (IMF index),124.84
+2025-07-01,Global food prices (IMF index),125.77
+2025-08-01,Global food prices (IMF index),124.08
+2025-09-01,Global food prices (IMF index),126.66
+2025-10-01,Global food prices (IMF index),122.68
+2025-11-01,Global food prices (IMF index),122.38
+2025-12-01,Global food prices (IMF index),126.47
+2026-01-01,Global food prices (IMF index),129.96
+2026-02-01,Global food prices (IMF index),132.03
+2026-03-01,Global food prices (IMF index),136.54
+2026-04-01,Global food prices (IMF index),139.29
+2026-05-01,Global food prices (IMF index),136.14
+2026-06-01,Global food prices (IMF index),130.36
+2026-07-01,Global food prices (IMF index),133.74
+2026-08-01,Global food prices (IMF index),135.98
+2010-01-01,Rand per US$,7.4631
+2010-02-01,Rand per US$,7.668
+2010-03-01,Rand per US$,7.4057
+2010-04-01,Rand per US$,7.3444
+2010-05-01,Rand per US$,7.6515
+2010-06-01,Rand per US$,7.6356
+2010-07-01,Rand per US$,7.5212
+2010-08-01,Rand per US$,7.2877
+2010-09-01,Rand per US$,7.11
+2010-10-01,Rand per US$,6.9087
+2010-11-01,Rand per US$,6.9749
+2010-12-01,Rand per US$,6.8237
+2011-01-01,Rand per US$,6.9239
+2011-02-01,Rand per US$,7.1844
+2011-03-01,Rand per US$,6.8976
+2011-04-01,Rand per US$,6.7209
+2011-05-01,Rand per US$,6.8556
+2011-06-01,Rand per US$,6.7859
+2011-07-01,Rand per US$,6.7871
+2011-08-01,Rand per US$,7.0871
+2011-09-01,Rand per US$,7.5769
+2011-10-01,Rand per US$,7.954
+2011-11-01,Rand per US$,8.1493
+2011-12-01,Rand per US$,8.1933
+2012-01-01,Rand per US$,8.0025
+2012-02-01,Rand per US$,7.6388
+2012-03-01,Rand per US$,7.6071
+2012-04-01,Rand per US$,7.8329
+2012-05-01,Rand per US$,8.1506
+2012-06-01,Rand per US$,8.3818
+2012-07-01,Rand per US$,8.2535
+2012-08-01,Rand per US$,8.2596
+2012-09-01,Rand per US$,8.2574
+2012-10-01,Rand per US$,8.6424
+2012-11-01,Rand per US$,8.7994
+2012-12-01,Rand per US$,8.6116
+2013-01-01,Rand per US$,8.7978
+2013-02-01,Rand per US$,8.8766
+2013-03-01,Rand per US$,9.1927
+2013-04-01,Rand per US$,9.1007
+2013-05-01,Rand per US$,9.3494
+2013-06-01,Rand per US$,10.0001
+2013-07-01,Rand per US$,9.9133
+2013-08-01,Rand per US$,10.0708
+2013-09-01,Rand per US$,9.9616
+2013-10-01,Rand per US$,9.8979
+2013-11-01,Rand per US$,10.2009
+2013-12-01,Rand per US$,10.3683
+2014-01-01,Rand per US$,10.8872
+2014-02-01,Rand per US$,10.9506
+2014-03-01,Rand per US$,10.7445
+2014-04-01,Rand per US$,10.5364
+2014-05-01,Rand per US$,10.4092
+2014-06-01,Rand per US$,10.6766
+2014-07-01,Rand per US$,10.6577
+2014-08-01,Rand per US$,10.6632
+2014-09-01,Rand per US$,10.9908
+2014-10-01,Rand per US$,11.0594
+2014-11-01,Rand per US$,11.0901
+2014-12-01,Rand per US$,11.4975
+2015-01-01,Rand per US$,11.5527
+2015-02-01,Rand per US$,11.5773
+2015-03-01,Rand per US$,12.0884
+2015-04-01,Rand per US$,11.9755
+2015-05-01,Rand per US$,11.972
+2015-06-01,Rand per US$,12.2913
+2015-07-01,Rand per US$,12.4602
+2015-08-01,Rand per US$,12.9012
+2015-09-01,Rand per US$,13.6388
+2015-10-01,Rand per US$,13.4928
+2015-11-01,Rand per US$,14.1449
+2015-12-01,Rand per US$,15.0024
+2016-01-01,Rand per US$,16.325
+2016-02-01,Rand per US$,15.7622
+2016-03-01,Rand per US$,15.3792
+2016-04-01,Rand per US$,14.5868
+2016-05-01,Rand per US$,15.3257
+2016-06-01,Rand per US$,15.05
+2016-07-01,Rand per US$,14.393
+2016-08-01,Rand per US$,13.7828
+2016-09-01,Rand per US$,14.0264
+2016-10-01,Rand per US$,13.9273
+2016-11-01,Rand per US$,13.9125
+2016-12-01,Rand per US$,13.8377
+2017-01-01,Rand per US$,13.5446
+2017-02-01,Rand per US$,13.1905
+2017-03-01,Rand per US$,12.9203
+2017-04-01,Rand per US$,13.4508
+2017-05-01,Rand per US$,13.264
+2017-06-01,Rand per US$,12.8924
+2017-07-01,Rand per US$,13.1504
+2017-08-01,Rand per US$,13.2149
+2017-09-01,Rand per US$,13.1698
+2017-10-01,Rand per US$,13.6975
+2017-11-01,Rand per US$,14.0428
+2017-12-01,Rand per US$,13.0918
+2018-01-01,Rand per US$,12.1951
+2018-02-01,Rand per US$,11.8216
+2018-03-01,Rand per US$,11.8422
+2018-04-01,Rand per US$,12.1067
+2018-05-01,Rand per US$,12.5394
+2018-06-01,Rand per US$,13.3138
+2018-07-01,Rand per US$,13.367
+2018-08-01,Rand per US$,14.0916
+2018-09-01,Rand per US$,14.7504
+2018-10-01,Rand per US$,14.4869
+2018-11-01,Rand per US$,14.0901
+2018-12-01,Rand per US$,14.2574
+2019-01-01,Rand per US$,13.8199
+2019-02-01,Rand per US$,13.8139
+2019-03-01,Rand per US$,14.3858
+2019-04-01,Rand per US$,14.1455
+2019-05-01,Rand per US$,14.4222
+2019-06-01,Rand per US$,14.585
+2019-07-01,Rand per US$,14.0356
+2019-08-01,Rand per US$,15.1564
+2019-09-01,Rand per US$,14.8263
+2019-10-01,Rand per US$,14.9056
+2019-11-01,Rand per US$,14.7882
+2019-12-01,Rand per US$,14.4024
+2020-01-01,Rand per US$,14.4136
+2020-02-01,Rand per US$,15.0244
+2020-03-01,Rand per US$,16.6761
+2020-04-01,Rand per US$,18.5651
+2020-05-01,Rand per US$,18.1839
+2020-06-01,Rand per US$,17.1342
+2020-07-01,Rand per US$,16.7391
+2020-08-01,Rand per US$,17.2392
+2020-09-01,Rand per US$,16.7339
+2020-10-01,Rand per US$,16.4331
+2020-11-01,Rand per US$,15.55
+2020-12-01,Rand per US$,14.8818
+2021-01-01,Rand per US$,15.1379
+2021-02-01,Rand per US$,14.7791
+2021-03-01,Rand per US$,14.9651
+2021-04-01,Rand per US$,14.4053
+2021-05-01,Rand per US$,14.0443
+2021-06-01,Rand per US$,13.9131
+2021-07-01,Rand per US$,14.5362
+2021-08-01,Rand per US$,14.7623
+2021-09-01,Rand per US$,14.5913
+2021-10-01,Rand per US$,14.8423
+2021-11-01,Rand per US$,15.5313
+2021-12-01,Rand per US$,15.8916
+2022-01-01,Rand per US$,15.4708
+2022-02-01,Rand per US$,15.217
+2022-03-01,Rand per US$,14.9598
+2022-04-01,Rand per US$,15.042
+2022-05-01,Rand per US$,15.9126
+2022-06-01,Rand per US$,15.8144
+2022-07-01,Rand per US$,16.8685
+2022-08-01,Rand per US$,16.6872
+2022-09-01,Rand per US$,17.5983
+2022-10-01,Rand per US$,18.0981
+2022-11-01,Rand per US$,17.4804
+2022-12-01,Rand per US$,17.28
+2023-01-01,Rand per US$,17.1055
+2023-02-01,Rand per US$,17.9067
+2023-03-01,Rand per US$,18.2595
+2023-04-01,Rand per US$,18.1926
+2023-05-01,Rand per US$,19.0322
+2023-06-01,Rand per US$,18.7448
+2023-07-01,Rand per US$,18.1404
+2023-08-01,Rand per US$,18.7742
+2023-09-01,Rand per US$,18.9657
+2023-10-01,Rand per US$,19.0167
+2023-11-01,Rand per US$,18.5236
+2023-12-01,Rand per US$,18.6328
+2024-01-01,Rand per US$,18.8056
+2024-02-01,Rand per US$,19.0168
+2024-03-01,Rand per US$,18.8478
+2024-04-01,Rand per US$,18.8795
+2024-05-01,Rand per US$,18.4138
+2024-06-01,Rand per US$,18.4291
+2024-07-01,Rand per US$,18.2453
+2024-08-01,Rand per US$,18.035
+2024-09-01,Rand per US$,17.5948
+2024-10-01,Rand per US$,17.5848
+2024-11-01,Rand per US$,17.9379
+2024-12-01,Rand per US$,18.2182
+2025-01-01,Rand per US$,18.7131
+2025-02-01,Rand per US$,18.4784
+2025-03-01,Rand per US$,18.2636
+2025-04-01,Rand per US$,18.9124
+2025-05-01,Rand per US$,18.1222
+2025-06-01,Rand per US$,17.8198
+2025-07-01,Rand per US$,17.7702
+2025-08-01,Rand per US$,17.6957
+2025-09-01,Rand per US$,17.4252
+2025-10-01,Rand per US$,17.2722
+2025-11-01,Rand per US$,17.2297
+2025-12-01,Rand per US$,16.8327
+2026-01-01,Rand per US$,16.2625
+2026-02-01,Rand per US$,15.9937
+2026-03-01,Rand per US$,16.7494
+2026-04-01,Rand per US$,16.5539
+2026-05-01,Rand per US$,16.4886
+2026-06-01,Rand per US$,16.3886
+2026-07-01,Rand per US$,16.466
+2026-08-01,Rand per US$,16.165
+2010-01-01,Kwacha per US$,146.82
+2010-02-01,Kwacha per US$,150.04
+2010-03-01,Kwacha per US$,150.8
+2010-04-01,Kwacha per US$,150.79
+2010-05-01,Kwacha per US$,150.77
+2010-06-01,Kwacha per US$,150.77
+2010-07-01,Kwacha per US$,151.35
+2010-08-01,Kwacha per US$,151.43
+2010-09-01,Kwacha per US$,151.33
+2010-10-01,Kwacha per US$,151.64
+2010-11-01,Kwacha per US$,151.54
+2010-12-01,Kwacha per US$,151.26
+2011-01-01,Kwacha per US$,151.2
+2011-02-01,Kwacha per US$,151.63
+2011-03-01,Kwacha per US$,151.51
+2011-04-01,Kwacha per US$,151.37
+2011-05-01,Kwacha per US$,151.46
+2011-06-01,Kwacha per US$,151.14
+2011-07-01,Kwacha per US$,151.61
+2011-08-01,Kwacha per US$,160.88
+2011-09-01,Kwacha per US$,165.65
+2011-10-01,Kwacha per US$,166.38
+2011-11-01,Kwacha per US$,165.28
+2011-12-01,Kwacha per US$,164.77
+2012-01-01,Kwacha per US$,164.76
+2012-02-01,Kwacha per US$,166.04
+2012-03-01,Kwacha per US$,166.59
+2012-04-01,Kwacha per US$,166.81
+2012-05-01,Kwacha per US$,240.34
+2012-06-01,Kwacha per US$,269.71
+2012-07-01,Kwacha per US$,270.31
+2012-08-01,Kwacha per US$,270.41
+2012-09-01,Kwacha per US$,282.0
+2012-10-01,Kwacha per US$,299.47
+2012-11-01,Kwacha per US$,324.31
+2012-12-01,Kwacha per US$,331.49
+2013-01-01,Kwacha per US$,347.04
+2013-02-01,Kwacha per US$,366.06
+2013-03-01,Kwacha per US$,383.71
+2013-04-01,Kwacha per US$,400.68
+2013-05-01,Kwacha per US$,358.14
+2013-06-01,Kwacha per US$,326.9
+2013-07-01,Kwacha per US$,330.96
+2013-08-01,Kwacha per US$,330.91
+2013-09-01,Kwacha per US$,337.19
+2013-10-01,Kwacha per US$,369.52
+2013-11-01,Kwacha per US$,399.29
+2013-12-01,Kwacha per US$,423.09
+2014-01-01,Kwacha per US$,433.76
+2014-02-01,Kwacha per US$,425.82
+2014-03-01,Kwacha per US$,418.5
+2014-04-01,Kwacha per US$,398.27
+2014-05-01,Kwacha per US$,394.25
+2014-06-01,Kwacha per US$,395.43
+2014-07-01,Kwacha per US$,395.86
+2014-08-01,Kwacha per US$,396.1
+2014-09-01,Kwacha per US$,399.55
+2014-10-01,Kwacha per US$,438.85
+2014-11-01,Kwacha per US$,484.62
+2014-12-01,Kwacha per US$,480.94
+2015-01-01,Kwacha per US$,459.94
+2015-02-01,Kwacha per US$,442.61
+2015-03-01,Kwacha per US$,437.05
+2015-04-01,Kwacha per US$,439.91
+2015-05-01,Kwacha per US$,440.7
+2015-06-01,Kwacha per US$,437.39
+2015-07-01,Kwacha per US$,461.54
+2015-08-01,Kwacha per US$,535.65
+2015-09-01,Kwacha per US$,560.37
+2015-10-01,Kwacha per US$,553.2
+2015-11-01,Kwacha per US$,580.31
+2015-12-01,Kwacha per US$,634.45
+2016-01-01,Kwacha per US$,694.37
+2016-02-01,Kwacha per US$,742.6
+2016-03-01,Kwacha per US$,702.77
+2016-04-01,Kwacha per US$,685.3
+2016-05-01,Kwacha per US$,698.49
+2016-06-01,Kwacha per US$,710.48
+2016-07-01,Kwacha per US$,715.42
+2016-08-01,Kwacha per US$,720.43
+2016-09-01,Kwacha per US$,721.18
+2016-10-01,Kwacha per US$,720.17
+2016-11-01,Kwacha per US$,721.72
+2016-12-01,Kwacha per US$,726.48
+2017-01-01,Kwacha per US$,725.08
+2017-02-01,Kwacha per US$,724.58
+2017-03-01,Kwacha per US$,724.98
+2017-04-01,Kwacha per US$,725.78
+2017-05-01,Kwacha per US$,725.72
+2017-06-01,Kwacha per US$,725.67
+2017-07-01,Kwacha per US$,725.16
+2017-08-01,Kwacha per US$,725.13
+2017-09-01,Kwacha per US$,724.88
+2017-10-01,Kwacha per US$,725.44
+2017-11-01,Kwacha per US$,725.83
+2017-12-01,Kwacha per US$,726.03
+2018-01-01,Kwacha per US$,725.72
+2018-02-01,Kwacha per US$,725.55
+2018-03-01,Kwacha per US$,725.51
+2018-04-01,Kwacha per US$,724.56
+2018-05-01,Kwacha per US$,723.26
+2018-06-01,Kwacha per US$,724.88
+2018-07-01,Kwacha per US$,723.93
+2018-08-01,Kwacha per US$,722.95
+2018-09-01,Kwacha per US$,724.07
+2018-10-01,Kwacha per US$,727.96
+2018-11-01,Kwacha per US$,729.06
+2018-12-01,Kwacha per US$,732.6
+2019-01-01,Kwacha per US$,727.76
+2019-02-01,Kwacha per US$,728.61
+2019-03-01,Kwacha per US$,727.3
+2019-04-01,Kwacha per US$,730.73
+2019-05-01,Kwacha per US$,736.08
+2019-06-01,Kwacha per US$,759.4
+2019-07-01,Kwacha per US$,761.46
+2019-08-01,Kwacha per US$,729.51
+2019-09-01,Kwacha per US$,729.68
+2019-10-01,Kwacha per US$,730.9
+2019-11-01,Kwacha per US$,731.82
+2019-12-01,Kwacha per US$,732.71
+2020-01-01,Kwacha per US$,732.8
+2020-02-01,Kwacha per US$,732.9
+2020-03-01,Kwacha per US$,732.93
+2020-04-01,Kwacha per US$,732.8
+2020-05-01,Kwacha per US$,732.92
+2020-06-01,Kwacha per US$,733.4
+2020-07-01,Kwacha per US$,734.99
+2020-08-01,Kwacha per US$,742.04
+2020-09-01,Kwacha per US$,747.75
+2020-10-01,Kwacha per US$,753.88
+2020-11-01,Kwacha per US$,759.15
+2020-12-01,Kwacha per US$,765.06
+2021-01-01,Kwacha per US$,772.9
+2021-02-01,Kwacha per US$,777.54
+2021-03-01,Kwacha per US$,781.34
+2021-04-01,Kwacha per US$,783.68
+2021-05-01,Kwacha per US$,794.75
+2021-06-01,Kwacha per US$,798.78
+2021-07-01,Kwacha per US$,805.39
+2021-08-01,Kwacha per US$,811.05
+2021-09-01,Kwacha per US$,811.82
+2021-10-01,Kwacha per US$,815.1
+2021-11-01,Kwacha per US$,815.86
+2021-12-01,Kwacha per US$,815.44
+2022-01-01,Kwacha per US$,816.16
+2022-02-01,Kwacha per US$,808.51
+2022-03-01,Kwacha per US$,811.65
+2022-04-01,Kwacha per US$,814.62
+2022-05-01,Kwacha per US$,843.09
+2022-06-01,Kwacha per US$,1020.49
+2022-07-01,Kwacha per US$,1024.51
+2022-08-01,Kwacha per US$,1024.21
+2022-09-01,Kwacha per US$,1025.93
+2022-10-01,Kwacha per US$,1023.82
+2022-11-01,Kwacha per US$,1026.52
+2022-12-01,Kwacha per US$,1026.38
+2023-01-01,Kwacha per US$,1038.99
+2023-02-01,Kwacha per US$,1047.04
+2023-03-01,Kwacha per US$,1043.34
+2023-04-01,Kwacha per US$,1027.04
+2023-05-01,Kwacha per US$,1025.51
+2023-06-01,Kwacha per US$,1031.47
+2023-07-01,Kwacha per US$,1050.76
+2023-08-01,Kwacha per US$,1075.62
+2023-09-01,Kwacha per US$,1081.61
+2023-10-01,Kwacha per US$,1148.27
+2023-11-01,Kwacha per US$,1507.43
+2023-12-01,Kwacha per US$,1680.52
+2024-01-01,Kwacha per US$,1680.24
+2024-02-01,Kwacha per US$,1680.45
+2024-03-01,Kwacha per US$,1695.04
+2024-04-01,Kwacha per US$,1729.28
+2024-05-01,Kwacha per US$,1728.82
+2024-06-01,Kwacha per US$,1728.42
+2024-07-01,Kwacha per US$,1729.5
+2024-08-01,Kwacha per US$,1732.88
+2024-09-01,Kwacha per US$,1733.33
+2024-10-01,Kwacha per US$,1732.8
+2024-11-01,Kwacha per US$,1733.71
+2024-12-01,Kwacha per US$,1733.86
+2025-01-01,Kwacha per US$,1734.87
+2025-02-01,Kwacha per US$,1733.16
+2025-03-01,Kwacha per US$,1733.24
+2025-04-01,Kwacha per US$,1733.77
+2025-05-01,Kwacha per US$,1734.81
+2025-06-01,Kwacha per US$,1735.48
+2025-07-01,Kwacha per US$,1734.13
+2025-08-01,Kwacha per US$,1734.15
+2025-09-01,Kwacha per US$,1734.64
+2025-10-01,Kwacha per US$,1734.53
+2025-11-01,Kwacha per US$,1734.39
+2025-12-01,Kwacha per US$,1733.91
+2026-01-01,Kwacha per US$,1735.63
+2026-02-01,Kwacha per US$,1734.44
+2026-03-01,Kwacha per US$,1733.77
+2026-04-01,Kwacha per US$,1733.15
+2026-05-01,Kwacha per US$,1734.2
+2026-06-01,Kwacha per US$,1734.44
+2026-07-01,Kwacha per US$,1731.78
+2026-08-01,Kwacha per US$,1733.08
+2010-01-01,US federal funds rate (%),0.11
+2010-02-01,US federal funds rate (%),0.13
+2010-03-01,US federal funds rate (%),0.16
+2010-04-01,US federal funds rate (%),0.2
+2010-05-01,US federal funds rate (%),0.2
+2010-06-01,US federal funds rate (%),0.18
+2010-07-01,US federal funds rate (%),0.18
+2010-08-01,US federal funds rate (%),0.19
+2010-09-01,US federal funds rate (%),0.19
+2010-10-01,US federal funds rate (%),0.19
+2010-11-01,US federal funds rate (%),0.19
+2010-12-01,US federal funds rate (%),0.18
+2011-01-01,US federal funds rate (%),0.17
+2011-02-01,US federal funds rate (%),0.16
+2011-03-01,US federal funds rate (%),0.14
+2011-04-01,US federal funds rate (%),0.1
+2011-05-01,US federal funds rate (%),0.09
+2011-06-01,US federal funds rate (%),0.09
+2011-07-01,US federal funds rate (%),0.07
+2011-08-01,US federal funds rate (%),0.1
+2011-09-01,US federal funds rate (%),0.08
+2011-10-01,US federal funds rate (%),0.07
+2011-11-01,US federal funds rate (%),0.08
+2011-12-01,US federal funds rate (%),0.07
+2012-01-01,US federal funds rate (%),0.08
+2012-02-01,US federal funds rate (%),0.1
+2012-03-01,US federal funds rate (%),0.13
+2012-04-01,US federal funds rate (%),0.14
+2012-05-01,US federal funds rate (%),0.16
+2012-06-01,US federal funds rate (%),0.16
+2012-07-01,US federal funds rate (%),0.16
+2012-08-01,US federal funds rate (%),0.13
+2012-09-01,US federal funds rate (%),0.14
+2012-10-01,US federal funds rate (%),0.16
+2012-11-01,US federal funds rate (%),0.16
+2012-12-01,US federal funds rate (%),0.16
+2013-01-01,US federal funds rate (%),0.14
+2013-02-01,US federal funds rate (%),0.15
+2013-03-01,US federal funds rate (%),0.14
+2013-04-01,US federal funds rate (%),0.15
+2013-05-01,US federal funds rate (%),0.11
+2013-06-01,US federal funds rate (%),0.09
+2013-07-01,US federal funds rate (%),0.09
+2013-08-01,US federal funds rate (%),0.08
+2013-09-01,US federal funds rate (%),0.08
+2013-10-01,US federal funds rate (%),0.09
+2013-11-01,US federal funds rate (%),0.08
+2013-12-01,US federal funds rate (%),0.09
+2014-01-01,US federal funds rate (%),0.07
+2014-02-01,US federal funds rate (%),0.07
+2014-03-01,US federal funds rate (%),0.08
+2014-04-01,US federal funds rate (%),0.09
+2014-05-01,US federal funds rate (%),0.09
+2014-06-01,US federal funds rate (%),0.1
+2014-07-01,US federal funds rate (%),0.09
+2014-08-01,US federal funds rate (%),0.09
+2014-09-01,US federal funds rate (%),0.09
+2014-10-01,US federal funds rate (%),0.09
+2014-11-01,US federal funds rate (%),0.09
+2014-12-01,US federal funds rate (%),0.12
+2015-01-01,US federal funds rate (%),0.11
+2015-02-01,US federal funds rate (%),0.11
+2015-03-01,US federal funds rate (%),0.11
+2015-04-01,US federal funds rate (%),0.12
+2015-05-01,US federal funds rate (%),0.12
+2015-06-01,US federal funds rate (%),0.13
+2015-07-01,US federal funds rate (%),0.13
+2015-08-01,US federal funds rate (%),0.14
+2015-09-01,US federal funds rate (%),0.14
+2015-10-01,US federal funds rate (%),0.12
+2015-11-01,US federal funds rate (%),0.12
+2015-12-01,US federal funds rate (%),0.24
+2016-01-01,US federal funds rate (%),0.34
+2016-02-01,US federal funds rate (%),0.38
+2016-03-01,US federal funds rate (%),0.36
+2016-04-01,US federal funds rate (%),0.37
+2016-05-01,US federal funds rate (%),0.37
+2016-06-01,US federal funds rate (%),0.38
+2016-07-01,US federal funds rate (%),0.39
+2016-08-01,US federal funds rate (%),0.4
+2016-09-01,US federal funds rate (%),0.4
+2016-10-01,US federal funds rate (%),0.4
+2016-11-01,US federal funds rate (%),0.41
+2016-12-01,US federal funds rate (%),0.54
+2017-01-01,US federal funds rate (%),0.65
+2017-02-01,US federal funds rate (%),0.66
+2017-03-01,US federal funds rate (%),0.79
+2017-04-01,US federal funds rate (%),0.9
+2017-05-01,US federal funds rate (%),0.91
+2017-06-01,US federal funds rate (%),1.04
+2017-07-01,US federal funds rate (%),1.15
+2017-08-01,US federal funds rate (%),1.16
+2017-09-01,US federal funds rate (%),1.15
+2017-10-01,US federal funds rate (%),1.15
+2017-11-01,US federal funds rate (%),1.16
+2017-12-01,US federal funds rate (%),1.3
+2018-01-01,US federal funds rate (%),1.41
+2018-02-01,US federal funds rate (%),1.42
+2018-03-01,US federal funds rate (%),1.51
+2018-04-01,US federal funds rate (%),1.69
+2018-05-01,US federal funds rate (%),1.7
+2018-06-01,US federal funds rate (%),1.82
+2018-07-01,US federal funds rate (%),1.91
+2018-08-01,US federal funds rate (%),1.91
+2018-09-01,US federal funds rate (%),1.95
+2018-10-01,US federal funds rate (%),2.19
+2018-11-01,US federal funds rate (%),2.2
+2018-12-01,US federal funds rate (%),2.27
+2019-01-01,US federal funds rate (%),2.4
+2019-02-01,US federal funds rate (%),2.4
+2019-03-01,US federal funds rate (%),2.41
+2019-04-01,US federal funds rate (%),2.42
+2019-05-01,US federal funds rate (%),2.39
+2019-06-01,US federal funds rate (%),2.38
+2019-07-01,US federal funds rate (%),2.4
+2019-08-01,US federal funds rate (%),2.13
+2019-09-01,US federal funds rate (%),2.04
+2019-10-01,US federal funds rate (%),1.83
+2019-11-01,US federal funds rate (%),1.55
+2019-12-01,US federal funds rate (%),1.55
+2020-01-01,US federal funds rate (%),1.55
+2020-02-01,US federal funds rate (%),1.58
+2020-03-01,US federal funds rate (%),0.65
+2020-04-01,US federal funds rate (%),0.05
+2020-05-01,US federal funds rate (%),0.05
+2020-06-01,US federal funds rate (%),0.08
+2020-07-01,US federal funds rate (%),0.09
+2020-08-01,US federal funds rate (%),0.1
+2020-09-01,US federal funds rate (%),0.09
+2020-10-01,US federal funds rate (%),0.09
+2020-11-01,US federal funds rate (%),0.09
+2020-12-01,US federal funds rate (%),0.09
+2021-01-01,US federal funds rate (%),0.09
+2021-02-01,US federal funds rate (%),0.08
+2021-03-01,US federal funds rate (%),0.07
+2021-04-01,US federal funds rate (%),0.07
+2021-05-01,US federal funds rate (%),0.06
+2021-06-01,US federal funds rate (%),0.08
+2021-07-01,US federal funds rate (%),0.1
+2021-08-01,US federal funds rate (%),0.09
+2021-09-01,US federal funds rate (%),0.08
+2021-10-01,US federal funds rate (%),0.08
+2021-11-01,US federal funds rate (%),0.08
+2021-12-01,US federal funds rate (%),0.08
+2022-01-01,US federal funds rate (%),0.08
+2022-02-01,US federal funds rate (%),0.08
+2022-03-01,US federal funds rate (%),0.2
+2022-04-01,US federal funds rate (%),0.33
+2022-05-01,US federal funds rate (%),0.77
+2022-06-01,US federal funds rate (%),1.21
+2022-07-01,US federal funds rate (%),1.68
+2022-08-01,US federal funds rate (%),2.33
+2022-09-01,US federal funds rate (%),2.56
+2022-10-01,US federal funds rate (%),3.08
+2022-11-01,US federal funds rate (%),3.78
+2022-12-01,US federal funds rate (%),4.1
+2023-01-01,US federal funds rate (%),4.33
+2023-02-01,US federal funds rate (%),4.57
+2023-03-01,US federal funds rate (%),4.65
+2023-04-01,US federal funds rate (%),4.83
+2023-05-01,US federal funds rate (%),5.06
+2023-06-01,US federal funds rate (%),5.08
+2023-07-01,US federal funds rate (%),5.12
+2023-08-01,US federal funds rate (%),5.33
+2023-09-01,US federal funds rate (%),5.33
+2023-10-01,US federal funds rate (%),5.33
+2023-11-01,US federal funds rate (%),5.33
+2023-12-01,US federal funds rate (%),5.33
+2024-01-01,US federal funds rate (%),5.33
+2024-02-01,US federal funds rate (%),5.33
+2024-03-01,US federal funds rate (%),5.33
+2024-04-01,US federal funds rate (%),5.33
+2024-05-01,US federal funds rate (%),5.33
+2024-06-01,US federal funds rate (%),5.33
+2024-07-01,US federal funds rate (%),5.33
+2024-08-01,US federal funds rate (%),5.33
+2024-09-01,US federal funds rate (%),5.13
+2024-10-01,US federal funds rate (%),4.83
+2024-11-01,US federal funds rate (%),4.64
+2024-12-01,US federal funds rate (%),4.48
+2025-01-01,US federal funds rate (%),4.33
+2025-02-01,US federal funds rate (%),4.33
+2025-03-01,US federal funds rate (%),4.33
+2025-04-01,US federal funds rate (%),4.33
+2025-05-01,US federal funds rate (%),4.33
+2025-06-01,US federal funds rate (%),4.33
+2025-07-01,US federal funds rate (%),4.33
+2025-08-01,US federal funds rate (%),4.33
+2025-09-01,US federal funds rate (%),4.22
+2025-10-01,US federal funds rate (%),4.09
+2025-11-01,US federal funds rate (%),3.88
+2025-12-01,US federal funds rate (%),3.72
+2026-01-01,US federal funds rate (%),3.64
+2026-02-01,US federal funds rate (%),3.64
+2026-03-01,US federal funds rate (%),3.64
+2026-04-01,US federal funds rate (%),3.64
+2026-05-01,US federal funds rate (%),3.63
+2026-06-01,US federal funds rate (%),3.63
+2026-07-01,US federal funds rate (%),3.63
+2026-08-01,US federal funds rate (%),3.63
+2010-01-01,SARB repo rate (%),7.0
+2010-02-01,SARB repo rate (%),7.0
+2010-03-01,SARB repo rate (%),6.9
+2010-04-01,SARB repo rate (%),6.5
+2010-05-01,SARB repo rate (%),6.5
+2010-06-01,SARB repo rate (%),6.5
+2010-07-01,SARB repo rate (%),6.5
+2010-08-01,SARB repo rate (%),6.5
+2010-09-01,SARB repo rate (%),6.16
+2010-10-01,SARB repo rate (%),6.0
+2010-11-01,SARB repo rate (%),5.81
+2010-12-01,SARB repo rate (%),5.5
+2011-01-01,SARB repo rate (%),5.5
+2011-02-01,SARB repo rate (%),5.5
+2011-03-01,SARB repo rate (%),5.5
+2011-04-01,SARB repo rate (%),5.5
+2011-05-01,SARB repo rate (%),5.5
+2011-06-01,SARB repo rate (%),5.5
+2011-07-01,SARB repo rate (%),5.5
+2011-08-01,SARB repo rate (%),5.5
+2011-09-01,SARB repo rate (%),5.5
+2011-10-01,SARB repo rate (%),5.5
+2011-11-01,SARB repo rate (%),5.5
+2011-12-01,SARB repo rate (%),5.5
+2012-01-01,SARB repo rate (%),5.5
+2012-02-01,SARB repo rate (%),5.5
+2012-03-01,SARB repo rate (%),5.5
+2012-04-01,SARB repo rate (%),5.5
+2012-05-01,SARB repo rate (%),5.5
+2012-06-01,SARB repo rate (%),5.5
+2012-07-01,SARB repo rate (%),5.31
+2012-08-01,SARB repo rate (%),5.0
+2012-09-01,SARB repo rate (%),5.0
+2012-10-01,SARB repo rate (%),5.0
+2012-11-01,SARB repo rate (%),5.0
+2012-12-01,SARB repo rate (%),5.0
+2013-01-01,SARB repo rate (%),5.0
+2013-02-01,SARB repo rate (%),5.0
+2013-03-01,SARB repo rate (%),5.0
+2013-04-01,SARB repo rate (%),5.0
+2013-05-01,SARB repo rate (%),5.0
+2013-06-01,SARB repo rate (%),5.0
+2013-07-01,SARB repo rate (%),5.0
+2013-08-01,SARB repo rate (%),5.0
+2013-09-01,SARB repo rate (%),5.0
+2013-10-01,SARB repo rate (%),5.0
+2013-11-01,SARB repo rate (%),5.0
+2013-12-01,SARB repo rate (%),5.0
+2014-01-01,SARB repo rate (%),5.04
+2014-02-01,SARB repo rate (%),5.5
+2014-03-01,SARB repo rate (%),5.5
+2014-04-01,SARB repo rate (%),5.5
+2014-05-01,SARB repo rate (%),5.5
+2014-06-01,SARB repo rate (%),5.5
+2014-07-01,SARB repo rate (%),5.61
+2014-08-01,SARB repo rate (%),5.75
+2014-09-01,SARB repo rate (%),5.75
+2014-10-01,SARB repo rate (%),5.75
+2014-11-01,SARB repo rate (%),5.75
+2014-12-01,SARB repo rate (%),5.75
+2015-01-01,SARB repo rate (%),5.75
+2015-02-01,SARB repo rate (%),5.75
+2015-03-01,SARB repo rate (%),5.75
+2015-04-01,SARB repo rate (%),5.75
+2015-05-01,SARB repo rate (%),5.75
+2015-06-01,SARB repo rate (%),5.75
+2015-07-01,SARB repo rate (%),5.81
+2015-08-01,SARB repo rate (%),6.0
+2015-09-01,SARB repo rate (%),6.0
+2015-10-01,SARB repo rate (%),6.0
+2015-11-01,SARB repo rate (%),6.08
+2015-12-01,SARB repo rate (%),6.25
+2016-01-01,SARB repo rate (%),6.27
+2016-02-01,SARB repo rate (%),6.75
+2016-03-01,SARB repo rate (%),6.83
+2016-04-01,SARB repo rate (%),7.0
+2016-05-01,SARB repo rate (%),7.0
+2016-06-01,SARB repo rate (%),7.0
+2016-07-01,SARB repo rate (%),7.0
+2016-08-01,SARB repo rate (%),7.0
+2016-09-01,SARB repo rate (%),7.0
+2016-10-01,SARB repo rate (%),7.0
+2016-11-01,SARB repo rate (%),7.0
+2016-12-01,SARB repo rate (%),7.0
+2017-01-01,SARB repo rate (%),7.0
+2017-02-01,SARB repo rate (%),7.0
+2017-03-01,SARB repo rate (%),7.0
+2017-04-01,SARB repo rate (%),7.0
+2017-05-01,SARB repo rate (%),7.0
+2017-06-01,SARB repo rate (%),7.0
+2017-07-01,SARB repo rate (%),6.92
+2017-08-01,SARB repo rate (%),6.75
+2017-09-01,SARB repo rate (%),6.75
+2017-10-01,SARB repo rate (%),6.75
+2017-11-01,SARB repo rate (%),6.75
+2017-12-01,SARB repo rate (%),6.75
+2018-01-01,SARB repo rate (%),6.75
+2018-02-01,SARB repo rate (%),6.75
+2018-03-01,SARB repo rate (%),6.74
+2018-04-01,SARB repo rate (%),6.5
+2018-05-01,SARB repo rate (%),6.5
+2018-06-01,SARB repo rate (%),6.5
+2018-07-01,SARB repo rate (%),6.5
+2018-08-01,SARB repo rate (%),6.5
+2018-09-01,SARB repo rate (%),6.5
+2018-10-01,SARB repo rate (%),6.5
+2018-11-01,SARB repo rate (%),6.57
+2018-12-01,SARB repo rate (%),6.75
+2019-01-01,SARB repo rate (%),6.75
+2019-02-01,SARB repo rate (%),6.75
+2019-03-01,SARB repo rate (%),6.75
+2019-04-01,SARB repo rate (%),6.75
+2019-05-01,SARB repo rate (%),6.75
+2019-06-01,SARB repo rate (%),6.75
+2019-07-01,SARB repo rate (%),6.64
+2019-08-01,SARB repo rate (%),6.5
+2019-09-01,SARB repo rate (%),6.5
+2019-10-01,SARB repo rate (%),6.5
+2019-11-01,SARB repo rate (%),6.5
+2019-12-01,SARB repo rate (%),6.5
+2020-01-01,SARB repo rate (%),6.38
+2020-02-01,SARB repo rate (%),6.25
+2020-03-01,SARB repo rate (%),5.87
+2020-04-01,SARB repo rate (%),4.68
+2020-05-01,SARB repo rate (%),4.09
+2020-06-01,SARB repo rate (%),3.75
+2020-07-01,SARB repo rate (%),3.69
+2020-08-01,SARB repo rate (%),3.5
+2020-09-01,SARB repo rate (%),3.5
+2020-10-01,SARB repo rate (%),3.5
+2020-11-01,SARB repo rate (%),3.5
+2020-12-01,SARB repo rate (%),3.5
+2021-01-01,SARB repo rate (%),3.5
+2021-02-01,SARB repo rate (%),3.5
+2021-03-01,SARB repo rate (%),3.5
+2021-04-01,SARB repo rate (%),3.5
+2021-05-01,SARB repo rate (%),3.5
+2021-06-01,SARB repo rate (%),3.5
+2021-07-01,SARB repo rate (%),3.5
+2021-08-01,SARB repo rate (%),3.5
+2021-09-01,SARB repo rate (%),3.5
+2021-10-01,SARB repo rate (%),3.5
+2021-11-01,SARB repo rate (%),3.6
+2021-12-01,SARB repo rate (%),3.75
+2022-01-01,SARB repo rate (%),3.77
+2022-02-01,SARB repo rate (%),4.0
+2022-03-01,SARB repo rate (%),4.06
+2022-04-01,SARB repo rate (%),4.25
+2022-05-01,SARB repo rate (%),4.44
+2022-06-01,SARB repo rate (%),4.75
+2022-07-01,SARB repo rate (%),4.96
+2022-08-01,SARB repo rate (%),5.5
+2022-09-01,SARB repo rate (%),5.7
+2022-10-01,SARB repo rate (%),6.25
+2022-11-01,SARB repo rate (%),6.39
+2022-12-01,SARB repo rate (%),7.0
+2023-01-01,SARB repo rate (%),7.04
+2023-02-01,SARB repo rate (%),7.25
+2023-03-01,SARB repo rate (%),7.27
+2023-04-01,SARB repo rate (%),7.75
+2023-05-01,SARB repo rate (%),7.84
+2023-06-01,SARB repo rate (%),8.25
+2023-07-01,SARB repo rate (%),8.25
+2023-08-01,SARB repo rate (%),8.25
+2023-09-01,SARB repo rate (%),8.25
+2023-10-01,SARB repo rate (%),8.25
+2023-11-01,SARB repo rate (%),8.25
+2023-12-01,SARB repo rate (%),8.25
+2024-01-01,SARB repo rate (%),8.25
+2024-02-01,SARB repo rate (%),8.25
+2024-03-01,SARB repo rate (%),8.25
+2024-04-01,SARB repo rate (%),8.25
+2024-05-01,SARB repo rate (%),8.25
+2024-06-01,SARB repo rate (%),8.25
+2024-07-01,SARB repo rate (%),8.25
+2024-08-01,SARB repo rate (%),8.25
+2024-09-01,SARB repo rate (%),8.158
+2024-10-01,SARB repo rate (%),8.0
+2024-11-01,SARB repo rate (%),7.925
+2024-12-01,SARB repo rate (%),7.75
+2025-01-01,SARB repo rate (%),7.742
+2025-02-01,SARB repo rate (%),7.5
+2025-03-01,SARB repo rate (%),7.5
+2025-04-01,SARB repo rate (%),7.5
+2025-05-01,SARB repo rate (%),7.484
+2025-06-01,SARB repo rate (%),7.25
+2025-07-01,SARB repo rate (%),7.25
+2025-08-01,SARB repo rate (%),7.0
+2025-09-01,SARB repo rate (%),7.0
+2025-10-01,SARB repo rate (%),7.0
+2025-11-01,SARB repo rate (%),6.917
+2025-12-01,SARB repo rate (%),6.75
+2026-01-01,SARB repo rate (%),6.75
+2026-02-01,SARB repo rate (%),6.75
+2026-03-01,SARB repo rate (%),6.75
+2026-04-01,SARB repo rate (%),6.75
+2026-05-01,SARB repo rate (%),6.774
+2026-06-01,SARB repo rate (%),7.0
+2026-07-01,SARB repo rate (%),7.0
+2026-08-01,SARB repo rate (%),7.0
