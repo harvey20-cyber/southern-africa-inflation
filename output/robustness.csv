@@ -1,0 +1,13 @@
+country,spec,ardl_order,nobs,bounds_F,verdict_F,ect,lr_oil_g,lr_food_g,lr_dep_zar,lr_fed_funds,lr_sarb_repo,p_oil_g,p_food_g,p_dep_zar,p_fed_funds,p_sarb_repo,lr_dep_nad,p_dep_nad,lr_dep_mwk,p_dep_mwk
+South Africa,Plus policy rate (SARB repo),"ARDL(1,3,0,2,1,0)",194,3.8185,cointegration,-0.1051,0.0328,0.0128,0.1035,-0.2169,0.1579,0.0037,0.7068,0.0,0.171,0.5641,,,,
+South Africa,BIC lag selection,"ARDL(1,3,0,2,1)",194,4.047,cointegration,-0.098,0.0337,0.0072,0.103,-0.1546,,0.0068,0.8286,0.0,0.1823,,,,,
+South Africa,Longer inflation lags (up to 13),"ARDL(13,3,0,2,2)",187,3.6344,inconclusive,-0.0908,0.0271,0.0216,0.0931,-0.2047,,0.071,0.5762,0.0029,0.1525,,,,,
+South Africa,Pre-COVID sample (2010-2019),"ARDL(1,3,0,4,0)",114,3.3879,inconclusive,-0.1811,0.0277,-0.0274,0.071,-0.6484,,0.0005,0.2185,0.0003,0.0,,,,,
+Namibia,Plus policy rate (SARB repo),"ARDL(3,2,0,4,1,0)",194,3.8745,cointegration,-0.1292,0.0393,0.0516,,-0.3725,0.8317,0.0015,0.1838,,0.0219,0.0004,0.145,0.0,,
+Namibia,BIC lag selection,"ARDL(1,2,0,0,0)",194,7.6654,cointegration,-0.0846,0.0638,0.0559,,0.0622,,0.0005,0.3216,,0.7428,,0.2195,0.0001,,
+Namibia,Longer inflation lags (up to 13),"ARDL(13,2,0,0,0)",187,5.1145,cointegration,-0.0832,0.0559,0.0214,,-0.0036,,0.0008,0.6946,,0.9812,,0.1707,0.001,,
+Namibia,Pre-COVID sample (2010-2019),"ARDL(3,2,6,0,2)",114,5.6922,cointegration,-0.1076,0.0086,0.1654,,-0.3373,,0.696,0.0615,,0.5178,,0.1787,0.0034,,
+Malawi,BIC lag selection,"ARDL(2,0,0,1,0)",194,2.2843,no cointegration,-0.0529,0.1122,-0.2304,,1.6313,,0.1449,0.3223,,0.1097,,,,0.4091,0.0002
+Malawi,Longer inflation lags (up to 13),"ARDL(5,1,0,1,0)",187,2.0711,no cointegration,-0.0534,0.0726,-0.1809,,1.7235,,0.3082,0.4544,,0.0744,,,,0.3778,0.0001
+Malawi,Pre-COVID sample (2010-2019),"ARDL(5,0,6,0,2)",114,6.5288,cointegration,-0.1701,0.1713,-0.7997,,-4.2992,,0.0003,0.0,,0.0,,,,0.2506,0.0
+Malawi,"Impulse dummies (2013m1, 2014m1, 2023m11)","ARDL(3,1,0,1,0)",194,2.9584,inconclusive,-0.0507,0.086,-0.2329,,1.2744,,0.2101,0.2698,,0.2627,,,,0.3886,0.0001

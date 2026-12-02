@@ -1,0 +1,4 @@
+country,bg_lm12,bg_p,bp_lm,bp_p,jb,jb_p,skew,kurt,reset_F,reset_p,cusum_stable,cusumsq_stable,cusumsq_share_inside
+South Africa,39.8666,0.0001,19.4124,0.6197,1.0342,0.5962,0.0356,3.3505,0.0788,0.9243,True,True,1.0
+Namibia,44.0112,0.0,10.083,0.6087,4.3152,0.1156,0.0971,3.7044,0.3704,0.691,True,True,1.0
+Malawi,17.5475,0.1301,14.4232,0.2105,174.6644,0.0,0.8306,7.3415,9.6335,0.0001,False,True,1.0

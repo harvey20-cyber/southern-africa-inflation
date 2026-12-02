@@ -1,0 +1,4 @@
+country,ardl_order,nobs,adj_r2,bounds_F,F_5pct_I0,F_5pct_I1,verdict_F,bounds_t,verdict_t,ect,ect_se,half_life_months
+South Africa,"ARDL(5,6,0,6,1)",194,0.9504,3.6722,2.86,4.01,inconclusive,-3.3005,inconclusive,-0.1001,0.0302,6.5694
+Namibia,"ARDL(3,2,0,3,0)",194,0.9345,3.2801,2.86,4.01,inconclusive,-3.1893,inconclusive,-0.0778,0.0259,8.5545
+Malawi,"ARDL(5,1,0,1,0)",194,0.9804,2.0546,2.86,4.01,no cointegration,-2.8183,no cointegration,-0.0512,0.0188,13.1856
