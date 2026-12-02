@@ -2,6 +2,10 @@
 
 **Author:** Harvey Varela · Economics, University of Namibia
 
+**[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/harvey.varela/viz/SouthernAfricaInflation-HarveyVarela/Globalshocksandinflation)**
+
+[![Dashboard: Global economic shocks and inflation in Southern Africa](https://public.tableau.com/static/images/So/SouthernAfricaInflation-HarveyVarela/Globalshocksandinflation/1.png)](https://public.tableau.com/app/profile/harvey.varela/viz/SouthernAfricaInflation-HarveyVarela/Globalshocksandinflation)
+
 How do global oil prices, food prices, exchange rate depreciation and US interest rates affect inflation in **Namibia, South Africa and Malawi**? The three countries run different exchange rate regimes:
 
 - **Namibia**: the Namibian dollar is pegged 1:1 to the rand.
@@ -53,7 +57,7 @@ output/                          Python result tables (CSV/JSON)
 | Python | Run `python code/01_build_data.py`, then the numbered scripts after it in order (needs pandas, numpy and scipy). |
 | Stata 17 | From the project folder, run `do stata/00_master.do`. It installs `ardl` from SSC. |
 | R | In RStudio, set the working directory to the project folder, then run `source("R/00_run_all.R")`. It installs readr, dplyr, tidyr, ggplot2 and forecast. |
-| Tableau | Open `tableau/Southern Africa Inflation - Harvey Varela.twbx`. Tableau Desktop Public Edition works. |
+| Tableau | View it [online on Tableau Public](https://public.tableau.com/app/profile/harvey.varela/viz/SouthernAfricaInflation-HarveyVarela/Globalshocksandinflation), or open `tableau/Southern Africa Inflation - Harvey Varela.twbx` in Tableau Public. |
 
 ## Replication across tools
 
