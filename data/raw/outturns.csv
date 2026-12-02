@@ -1,0 +1,6 @@
+country,date,inflation_yoy,source
+zaf,2026-09,4.5,"Stats SA, CPI September 2026 (P0141), released 21 Oct 2026"
+zaf,2026-10,5.2,"Stats SA, CPI October 2026, released 18 Nov 2026 (via SAnews)"
+nam,2026-09,5.4,"Namibia Statistics Agency NCPI, September 2026 (via Trading Economics news)"
+nam,2026-10,5.6,"Namibia Statistics Agency NCPI bulletin, October 2026 (via AllAfrica)"
+mwi,2026-09,19.4,"NSO Malawi, Consumer Price Index September 2026"
